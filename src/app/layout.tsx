@@ -1,33 +1,51 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { ChatMount } from "@/components/chat/ChatMount";
+import { Inter, JetBrains_Mono, Merriweather } from "next/font/google";
+
+import { AppProviders } from "@/shared/providers/app-providers";
+
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const merriweather = Merriweather({
+  variable: "--font-merriweather",
   subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Ruby Veterinary",
+  title: {
+    default: "Ruby Veterinary Clinic",
+    template: "%s · Ruby Veterinary Clinic",
+  },
   description:
-    "Veterinary care, clinic services, and appointments for pets in Lagos.",
+    "Compassionate veterinary care for pets in London, with a 24/7 emergency line.",
 };
 
+/**
+ * Root layout contains only html/body, fonts, global CSS and providers.
+ * It never reads cookies — owner and staff shells own their own session
+ * boundaries so public pages stay static/ISR.
+ */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${merriweather.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        {children}
-        <ChatMount />
+      <body className="min-h-full">
+        <AppProviders>{children}</AppProviders>
       </body>
     </html>
   );

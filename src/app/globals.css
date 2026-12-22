@@ -1,33 +1,631 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+/* ============================================
+   RUBY-VETERINARY DESIGN SYSTEM — TAILWIND v4
+   Tokens map 1:1 from ui-ux/design-system.md
+   ============================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ------------------------------------------
+     RUBY RAMP (brand — emergency + links)
+     ------------------------------------------ */
+  --color-ruby-50: #fff5f7;
+  --color-ruby-100: #ffe4ec;
+  --color-ruby-200: #ffc2d5;
+  --color-ruby-300: #ff8fad;
+  --color-ruby-400: #f53d6d;
+  --color-ruby-500: #e0115f;
+  --color-ruby-600: #c00e52;
+  --color-ruby-700: #9b111e;
+  --color-ruby-800: #7b0e1b;
+  --color-ruby-900: #5a0a14;
+
+  /* ------------------------------------------
+     SAGE RAMP (everyday actions)
+     ------------------------------------------ */
+  --color-sage-50: #f4f8f5;
+  --color-sage-100: #e3ede6;
+  --color-sage-200: #c7dccf;
+  --color-sage-300: #a3c4b0;
+  --color-sage-400: #7ba88c;
+  --color-sage-500: #5c7c6e;
+  --color-sage-600: #4a6659;
+  --color-sage-700: #3b5349;
+  --color-sage-800: #2e4239;
+  --color-sage-900: #1f2d27;
+
+  /* ------------------------------------------
+     SURFACES & NEUTRALS (light)
+     ------------------------------------------ */
+  --color-bg-primary: #ffffff;
+  --color-bg-warm: #faf7f5;
+  --color-bg-secondary: #f6f2ef;
+  --color-bg-tertiary: #efe9e4;
+  --color-bg-elevated: #ffffff;
+
+  --color-border-primary: #e7dfd8;
+  --color-border-secondary: #d4c8be;
+
+  --color-text-primary: #1f1a17;
+  --color-text-secondary: #5c534c;
+  --color-text-tertiary: #8a7f77;
+  --color-text-inverse: #ffffff;
+  --color-text-link: #9b111e;
+
+  /* ------------------------------------------
+     SEMANTIC (light)
+     ------------------------------------------ */
+  --color-success: #2f7d5a;
+  --color-success-bg: #eaf4ef;
+  --color-success-border: #b7dcc7;
+
+  --color-warning: #b7791f;
+  --color-warning-bg: #fbf3e4;
+  --color-warning-border: #e8c98a;
+
+  --color-error: #b8431f;
+  --color-error-strong: #d65328;
+  --color-error-bg: #fdf0e8;
+  --color-error-border: #f5c9b4;
+
+  --color-info: #2b6cb0;
+  --color-info-bg: #ebf2fa;
+  --color-info-border: #b8d0ea;
+
+  /* ------------------------------------------
+     FOCUS / OVERLAY
+     ------------------------------------------ */
+  --color-focus-ring: rgba(224, 17, 95, 0.35);
+  --color-backdrop: rgba(0, 0, 0, 0.45);
+
+  /* ------------------------------------------
+     TYPOGRAPHY
+     ------------------------------------------ */
+  --font-sans:
+    var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif:
+    var(--font-merriweather), "Merriweather", Georgia, serif;
+  --font-mono:
+    var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  /* ------------------------------------------
+     SPACING (4px base)
+     ------------------------------------------ */
+  --spacing-0: 0;
+  --spacing-0\.5: 0.125rem;
+  --spacing-1: 0.25rem;
+  --spacing-1\.5: 0.375rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+  --spacing-24: 6rem;
+
+  /* ------------------------------------------
+     BORDER RADIUS
+     ------------------------------------------ */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+  --radius: 0.5rem;
+
+  /* ------------------------------------------
+     SHADOWS (warm near-black)
+     ------------------------------------------ */
+  --shadow-sm: 0 1px 3px rgba(31, 26, 23, 0.08);
+  --shadow-md: 0 4px 12px rgba(31, 26, 23, 0.1);
+  --shadow-lg: 0 12px 28px rgba(31, 26, 23, 0.14);
+  --shadow-focus-ring: 0 0 0 3px rgba(224, 17, 95, 0.35);
+
+  /* ------------------------------------------
+     Z-INDEX
+     ------------------------------------------ */
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-header: 110;
+  --z-dropdown: 200;
+  --z-overlay: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+
+  /* ------------------------------------------
+     MOTION
+     ------------------------------------------ */
+  --duration-instant: 75ms;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ------------------------------------------
+     BREAKPOINTS
+     ------------------------------------------ */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  /* ------------------------------------------
+     TOUCH TARGETS
+     ------------------------------------------ */
+  --touch-target-md: 44px;
+  --touch-target-lg: 48px;
+
+  /* ------------------------------------------
+     SHADCN SEMANTIC MAPS (light)
+     ------------------------------------------ */
+  --color-background: var(--color-bg-primary);
+  --color-foreground: var(--color-text-primary);
+  --color-card: var(--color-bg-secondary);
+  --color-card-foreground: var(--color-text-primary);
+  --color-popover: var(--color-bg-elevated);
+  --color-popover-foreground: var(--color-text-primary);
+  --color-muted: var(--color-bg-tertiary);
+  --color-muted-foreground: var(--color-text-tertiary);
+  --color-border: var(--color-border-primary);
+  --color-input: var(--color-border-secondary);
+  --color-ring: var(--color-ruby-500);
+  --color-primary: var(--color-sage-600);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--color-sage-100);
+  --color-secondary-foreground: var(--color-sage-800);
+  --color-accent: var(--color-bg-tertiary);
+  --color-accent-foreground: var(--color-text-primary);
+  --color-brand: var(--color-ruby-700);
+  --color-brand-foreground: #ffffff;
+  --color-destructive: var(--color-error-strong);
+  --color-destructive-foreground: #ffffff;
+  --color-surface-warm: var(--color-bg-warm);
+
+  /* Raw shadcn aliases used by generated primitives (e.g. sonner). */
+  --background: var(--color-bg-primary);
+  --foreground: var(--color-text-primary);
+  --card: var(--color-bg-secondary);
+  --card-foreground: var(--color-text-primary);
+  --popover: var(--color-bg-elevated);
+  --popover-foreground: var(--color-text-primary);
+  --primary: var(--color-sage-600);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-sage-100);
+  --secondary-foreground: var(--color-sage-800);
+  --muted: var(--color-bg-tertiary);
+  --muted-foreground: var(--color-text-tertiary);
+  --accent: var(--color-bg-tertiary);
+  --accent-foreground: var(--color-text-primary);
+  --destructive: var(--color-error-strong);
+  --destructive-foreground: #ffffff;
+  --border: var(--color-border-primary);
+  --input: var(--color-border-secondary);
+  --ring: var(--color-ruby-500);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ============================================
+   DARK MODE — OS preference (design-system.md)
+   ============================================ */
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not(.light) {
+    --color-bg-primary: #171310;
+    --color-bg-secondary: #1f1a16;
+    --color-bg-tertiary: #2a2420;
+    --color-bg-elevated: #241e1a;
+    --color-bg-warm: #1f1a16;
+
+    --color-border-primary: #3a322c;
+    --color-border-secondary: #4c423a;
+
+    --color-text-primary: #f7f3f0;
+    --color-text-secondary: #c4b8ae;
+    --color-text-tertiary: #94887d;
+    --color-text-inverse: #171310;
+
+    /* Interactive swaps on dark */
+    --color-ruby-700: #f53d6d;
+    --color-sage-600: #a3c4b0;
+    --color-sage-400: #7ba88c;
+    --color-primary-foreground: #171310;
+    --color-brand-foreground: #171310;
+    --color-destructive-foreground: #171310;
+
+    --color-success: #4ade9b;
+    --color-success-bg: #123528;
+    --color-warning: #e3b341;
+    --color-warning-bg: #3b2e10;
+    --color-error: #f0754a;
+    --color-error-strong: #e85c30;
+    --color-error-bg: #3b1d10;
+    --color-info: #6ba3d6;
+    --color-info-bg: #15273a;
+
+    --color-focus-ring: rgba(245, 61, 109, 0.4);
+    --color-backdrop: rgba(0, 0, 0, 0.55);
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.4);
+    --shadow-focus-ring: 0 0 0 3px rgba(245, 61, 109, 0.4);
+
+    --background: var(--color-bg-primary);
+    --foreground: var(--color-text-primary);
+    --card: var(--color-bg-secondary);
+    --card-foreground: var(--color-text-primary);
+    --popover: var(--color-bg-elevated);
+    --popover-foreground: var(--color-text-primary);
+    --primary: var(--color-sage-600);
+    --primary-foreground: #171310;
+    --secondary: var(--color-bg-tertiary);
+    --secondary-foreground: var(--color-text-primary);
+    --muted: var(--color-bg-tertiary);
+    --muted-foreground: var(--color-text-tertiary);
+    --accent: var(--color-bg-tertiary);
+    --accent-foreground: var(--color-text-primary);
+    --destructive: var(--color-error-strong);
+    --destructive-foreground: #171310;
+    --border: var(--color-border-primary);
+    --input: var(--color-border-secondary);
+    --ring: var(--color-ruby-400);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Staff/owner explicit toggle — same overrides as OS dark */
+.dark,
+[data-theme="dark"] {
+  --color-bg-primary: #171310;
+  --color-bg-secondary: #1f1a16;
+  --color-bg-tertiary: #2a2420;
+  --color-bg-elevated: #241e1a;
+  --color-bg-warm: #1f1a16;
+  --color-border-primary: #3a322c;
+  --color-border-secondary: #4c423a;
+  --color-text-primary: #f7f3f0;
+  --color-text-secondary: #c4b8ae;
+  --color-text-tertiary: #94887d;
+  --color-text-inverse: #171310;
+  --color-ruby-700: #f53d6d;
+  --color-sage-600: #a3c4b0;
+  --color-sage-400: #7ba88c;
+  --color-primary-foreground: #171310;
+  --color-brand-foreground: #171310;
+  --color-destructive-foreground: #171310;
+  --color-success: #4ade9b;
+  --color-success-bg: #123528;
+  --color-warning: #e3b341;
+  --color-warning-bg: #3b2e10;
+  --color-error: #f0754a;
+  --color-error-strong: #e85c30;
+  --color-error-bg: #3b1d10;
+  --color-info: #6ba3d6;
+  --color-info-bg: #15273a;
+  --color-focus-ring: rgba(245, 61, 109, 0.4);
+  --color-backdrop: rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.4);
+  --shadow-focus-ring: 0 0 0 3px rgba(245, 61, 109, 0.4);
+  --background: var(--color-bg-primary);
+  --foreground: var(--color-text-primary);
+  --card: var(--color-bg-secondary);
+  --card-foreground: var(--color-text-primary);
+  --popover: var(--color-bg-elevated);
+  --popover-foreground: var(--color-text-primary);
+  --primary: var(--color-sage-600);
+  --primary-foreground: #171310;
+  --secondary: var(--color-bg-tertiary);
+  --secondary-foreground: var(--color-text-primary);
+  --muted: var(--color-bg-tertiary);
+  --muted-foreground: var(--color-text-tertiary);
+  --accent: var(--color-bg-tertiary);
+  --accent-foreground: var(--color-text-primary);
+  --destructive: var(--color-error-strong);
+  --destructive-foreground: #171310;
+  --border: var(--color-border-primary);
+  --input: var(--color-border-secondary);
+  --ring: var(--color-ruby-400);
 }
 
-/* ── Clinic chat widget ──────────────────────────────────────────────────
-   Scoped tokens keep the widget's identity independent from the host page.
-   Ink/scrubs/paper with a ruby brand mark; serif for the assistant's voice. */
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-card: var(--color-card);
+  --color-card-foreground: var(--color-card-foreground);
+  --color-popover: var(--color-popover);
+  --color-popover-foreground: var(--color-popover-foreground);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-border: var(--color-border);
+  --color-input: var(--color-input);
+  --color-ring: var(--color-ring);
+  --color-primary: var(--color-primary);
+  --color-primary-foreground: var(--color-primary-foreground);
+  --color-secondary: var(--color-secondary);
+  --color-secondary-foreground: var(--color-secondary-foreground);
+  --color-accent: var(--color-accent);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-brand: var(--color-brand);
+  --color-brand-foreground: var(--color-brand-foreground);
+  --color-destructive: var(--color-destructive);
+  --color-destructive-foreground: var(--color-destructive-foreground);
+  --color-surface-warm: var(--color-surface-warm);
+
+  /* Raw design-system surface/text tokens for class utilities. */
+  --color-bg-primary: var(--color-bg-primary);
+  --color-bg-warm: var(--color-bg-warm);
+  --color-bg-secondary: var(--color-bg-secondary);
+  --color-bg-tertiary: var(--color-bg-tertiary);
+  --color-bg-elevated: var(--color-bg-elevated);
+  --color-border-primary: var(--color-border-primary);
+  --color-border-secondary: var(--color-border-secondary);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-tertiary: var(--color-text-tertiary);
+  --color-text-inverse: var(--color-text-inverse);
+  --color-text-link: var(--color-text-link);
+
+  --color-ruby-50: var(--color-ruby-50);
+  --color-ruby-100: var(--color-ruby-100);
+  --color-ruby-200: var(--color-ruby-200);
+  --color-ruby-300: var(--color-ruby-300);
+  --color-ruby-400: var(--color-ruby-400);
+  --color-ruby-500: var(--color-ruby-500);
+  --color-ruby-600: var(--color-ruby-600);
+  --color-ruby-700: var(--color-ruby-700);
+  --color-ruby-800: var(--color-ruby-800);
+  --color-ruby-900: var(--color-ruby-900);
+
+  --color-sage-50: var(--color-sage-50);
+  --color-sage-100: var(--color-sage-100);
+  --color-sage-200: var(--color-sage-200);
+  --color-sage-300: var(--color-sage-300);
+  --color-sage-400: var(--color-sage-400);
+  --color-sage-500: var(--color-sage-500);
+  --color-sage-600: var(--color-sage-600);
+  --color-sage-700: var(--color-sage-700);
+  --color-sage-800: var(--color-sage-800);
+  --color-sage-900: var(--color-sage-900);
+
+  --color-error: var(--color-error);
+  --color-error-strong: var(--color-error-strong);
+  --color-error-bg: var(--color-error-bg);
+  --color-error-border: var(--color-error-border);
+  --color-success: var(--color-success);
+  --color-success-bg: var(--color-success-bg);
+  --color-success-border: var(--color-success-border);
+  --color-warning: var(--color-warning);
+  --color-warning-bg: var(--color-warning-bg);
+  --color-warning-border: var(--color-warning-border);
+  --color-info: var(--color-info);
+  --color-info-bg: var(--color-info-bg);
+  --color-info-border: var(--color-info-border);
+
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-focus-ring: var(--shadow-focus-ring);
+}
+
+/* ============================================
+   BASE
+   ============================================ */
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .dark,
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light) {
+      color-scheme: dark;
+    }
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color var(--duration-slow) var(--ease-default),
+      color var(--duration-slow) var(--ease-default);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-ruby-100);
+    color: var(--color-ruby-900);
+  }
+}
+
+/* ============================================
+   KEYFRAMES
+   ============================================ */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY UTILITIES
+   ============================================ */
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: var(--z-toast);
+  padding: var(--spacing-4) var(--spacing-6);
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  transition: top var(--duration-fast) var(--ease-default);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+.focus-visible-ring:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================
+   LAYOUT UTILITIES
+   ============================================ */
+
+.container-clinic {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-4);
+  padding-right: var(--spacing-4);
+  max-width: var(--breakpoint-xl);
+}
+
+@media (min-width: 768px) {
+  .container-clinic {
+    padding-left: var(--spacing-6);
+    padding-right: var(--spacing-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-clinic {
+    padding-left: var(--spacing-8);
+    padding-right: var(--spacing-8);
+  }
+}
+
+@utility touch-target-md {
+  min-width: var(--touch-target-md);
+  min-height: var(--touch-target-md);
+}
+
+@utility touch-target-lg {
+  min-width: var(--touch-target-lg);
+  min-height: var(--touch-target-lg);
+}
+
+@utility skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-muted) 25%,
+    var(--color-bg-tertiary) 50%,
+    var(--color-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+@utility scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================
+   Clinic chat widget (M6) — scoped tokens keep the widget's identity
+   independent from the host page. Moved to features/chat in Phase 7.
+   ============================================ */
+
 .rv-chat {
   --rv-ink: #14211f;
   --rv-ink-soft: #24332f;
@@ -112,4 +710,3 @@ body {
     animation: none;
   }
 }
-
