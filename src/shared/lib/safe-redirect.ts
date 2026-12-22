@@ -22,13 +22,31 @@ export function sanitizeReturnTo(
   }
 }
 
+export type LoginReason = "session-expired";
+
+export interface LoginHrefOptions {
+  reason?: LoginReason;
+}
+
+function loginHref(
+  loginPath: "/login" | "/staff/login",
+  returnTo: string | null | undefined,
+  fallback: string,
+  options: LoginHrefOptions = {},
+): string {
+  const safe = sanitizeReturnTo(returnTo, fallback);
+  const params = new URLSearchParams({ returnTo: safe });
+  if (options.reason) params.set("reason", options.reason);
+  return `${loginPath}?${params.toString()}`;
+}
+
 /** Build a login path with a validated same-origin return target. */
 export function buildLoginHref(
   returnTo: string | null | undefined,
   fallback = "/account",
+  options: LoginHrefOptions = {},
 ): string {
-  const safe = sanitizeReturnTo(returnTo, fallback);
-  return `/login?returnTo=${encodeURIComponent(safe)}`;
+  return loginHref("/login", returnTo, fallback, options);
 }
 
 /** Resolve the post-login destination for the authenticated account kind. */
@@ -48,7 +66,7 @@ export function resolvePostLoginPath(
 export function buildStaffLoginHref(
   returnTo: string | null | undefined,
   fallback = "/staff",
+  options: LoginHrefOptions = {},
 ): string {
-  const safe = sanitizeReturnTo(returnTo, fallback);
-  return `/staff/login?returnTo=${encodeURIComponent(safe)}`;
+  return loginHref("/staff/login", returnTo, fallback, options);
 }

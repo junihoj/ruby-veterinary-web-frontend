@@ -17,3 +17,17 @@ export function formatClinicDate(
     ...options,
   }).format(date);
 }
+
+/** Format an ISO-8601 timestamp with clinic-local date and time. */
+export function formatClinicDateTime(
+  value: string | Date | null | undefined,
+): string {
+  return formatClinicDate(value, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  });
+}

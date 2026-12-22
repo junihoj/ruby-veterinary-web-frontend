@@ -3409,10 +3409,10 @@ export interface components {
             requiresPrescription: boolean;
             featured: boolean;
             purchasable: boolean;
-            fromPrice: Record<string, never> | null;
+            fromPrice: string | null;
             currency: string | null;
-            externalUrl: Record<string, never> | null;
-            buttonText: Record<string, never> | null;
+            externalUrl: string | null;
+            buttonText: string | null;
             category: components["schemas"]["ProductCategoryRefResponse"];
             primaryImage?: components["schemas"]["ProductMediaResponse"] | null;
         };
@@ -3432,13 +3432,13 @@ export interface components {
             name: string;
             sku: string;
             price: string;
-            compareAtPrice: Record<string, never> | null;
+            compareAtPrice: string | null;
             currency: string;
             availableQuantity: number;
             stockReserved: number;
             isDefault: boolean;
             active: boolean;
-            weightGrams: Record<string, never> | null;
+            weightGrams: number | null;
             optionValues?: components["schemas"]["ProductVariantOptionValueResponse"][];
         };
         ProductOptionValueResponse: {
@@ -3457,7 +3457,7 @@ export interface components {
             name: string;
             slug: string;
             summary: string;
-            fromPrice: Record<string, never> | null;
+            fromPrice: string | null;
             sortOrder: number;
         };
         ProductSlotOptionResponse: {
@@ -3465,9 +3465,9 @@ export interface components {
             productId: string;
             name: string;
             slug: string;
-            variantId: Record<string, never> | null;
+            variantId: string | null;
             quantity: number;
-            priceOverride: Record<string, never> | null;
+            priceOverride: string | null;
         };
         ProductSlotResponse: {
             id: string;
@@ -3490,15 +3490,15 @@ export interface components {
             requiresPrescription: boolean;
             featured: boolean;
             purchasable: boolean;
-            fromPrice: Record<string, never> | null;
+            fromPrice: string | null;
             currency: string | null;
-            externalUrl: Record<string, never> | null;
-            buttonText: Record<string, never> | null;
+            externalUrl: string | null;
+            buttonText: string | null;
             category: components["schemas"]["ProductCategoryRefResponse"];
             primaryImage?: components["schemas"]["ProductMediaResponse"] | null;
             descriptionMd: string | null;
             requiresPetClaim: boolean;
-            pricingMode: Record<string, never> | null;
+            pricingMode: string | null;
             published: boolean;
             facets: components["schemas"]["ProductFacetsResponse"];
             variants: components["schemas"]["ProductVariantResponse"][];
@@ -3516,22 +3516,22 @@ export interface components {
         CartItemResponse: {
             id: string;
             productId: string;
-            variantId: Record<string, never> | null;
+            variantId: string | null;
             name: string;
             slug: string;
-            variantName: Record<string, never> | null;
+            variantName: string | null;
             productType: string;
             requiresPrescription: boolean;
             quantity: number;
             unitPrice: string;
             lineTotal: string;
             currency: string;
-            petId: Record<string, never> | null;
+            petId: string | null;
             addedAt: string;
             components: components["schemas"]["CartItemComponentResponse"][];
         };
         CartResponse: {
-            id: Record<string, never> | null;
+            id: string | null;
             status: string;
             itemCount: number;
             subtotal: string;
@@ -3539,7 +3539,7 @@ export interface components {
             items: components["schemas"]["CartItemResponse"][];
         };
         QuoteLineResponse: {
-            variantId: Record<string, never> | null;
+            variantId: string | null;
             quantity: number;
             unitPrice: string;
             lineTotal: string;
@@ -3571,30 +3571,30 @@ export interface components {
         OrderItemResponse: {
             id: string;
             productId: string;
-            variantId: Record<string, never> | null;
+            variantId: string | null;
             name: string;
             quantity: number;
             unitPrice: string;
             lineTotal: string;
-            petId: Record<string, never> | null;
+            petId: string | null;
             components: components["schemas"]["CartItemComponentResponse"][];
         };
         FulfilmentResponse: {
             id: string;
             method: string;
             status: string;
-            carrier: Record<string, never> | null;
-            trackingNumber: Record<string, never> | null;
-            trackingUrl: Record<string, never> | null;
-            pickupCode: Record<string, never> | null;
-            collectedBy: Record<string, never> | null;
+            carrier: string | null;
+            trackingNumber: string | null;
+            trackingUrl: string | null;
+            pickupCode: string | null;
+            collectedBy: string | null;
             pickupVerified: boolean;
-            estimatedReadyAt: Record<string, never> | null;
-            packedAt: Record<string, never> | null;
-            shippedAt: Record<string, never> | null;
-            readyAt: Record<string, never> | null;
-            pickedUpAt: Record<string, never> | null;
-            completedAt: Record<string, never> | null;
+            estimatedReadyAt: string | null;
+            packedAt: string | null;
+            shippedAt: string | null;
+            readyAt: string | null;
+            pickedUpAt: string | null;
+            completedAt: string | null;
         };
         PaymentResponse: {
             id: string;
@@ -3602,19 +3602,19 @@ export interface components {
             status: string;
             amount: string;
             currency: string;
-            gatewayPaymentRef: Record<string, never> | null;
-            checkoutUrl: Record<string, never> | null;
+            gatewayPaymentRef: string | null;
+            checkoutUrl: string | null;
             refundedAmount: string;
-            failureCode: Record<string, never> | null;
-            failureReason: Record<string, never> | null;
-            capturedAt: Record<string, never> | null;
+            failureCode: string | null;
+            failureReason: string | null;
+            capturedAt: string | null;
         };
         OrderDownloadGrantResponse: {
             id: string;
             productId: string;
             downloadsUsed: number;
-            maxDownloads: Record<string, never> | null;
-            expiresAt: Record<string, never> | null;
+            maxDownloads: number | null;
+            expiresAt: string | null;
             revoked: boolean;
         };
         OrderResponse: {
@@ -3627,10 +3627,10 @@ export interface components {
             grandTotal: string;
             fulfilmentMethod: string;
             shippingAddress?: components["schemas"]["ShippingAddressResponse"] | null;
-            prescriptionStatus: Record<string, never> | null;
-            paymentUrl: Record<string, never> | null;
+            prescriptionStatus: string | null;
+            paymentUrl: string | null;
             hasRxLines: boolean;
-            reservationExpiresAt: Record<string, never> | null;
+            reservationExpiresAt: string | null;
             refundedTotal: string;
             placedAt: string;
             updatedAt: string;
@@ -3645,9 +3645,9 @@ export interface components {
             fileSizeBytes: number;
             mimeType: string;
             downloadsUsed: number;
-            maxDownloads: Record<string, never> | null;
-            remainingDownloads: Record<string, never> | null;
-            expiresAt: Record<string, never> | null;
+            maxDownloads: number | null;
+            remainingDownloads: number | null;
+            expiresAt: string | null;
             revoked: boolean;
         };
         DownloadUrlResponse: {
@@ -3662,18 +3662,18 @@ export interface components {
             productName: string;
             variantId: string;
             variantName: string;
-            petId: Record<string, never> | null;
+            petId: string | null;
             frequency: string;
             status: string;
             nextOrderAt: string;
-            cancelReason: Record<string, never> | null;
+            cancelReason: string | null;
             hasAuthorization: boolean;
             renewalAttempts: number;
-            nextRetryAt: Record<string, never> | null;
-            lastFailureReason: Record<string, never> | null;
-            activatedAt: Record<string, never> | null;
-            pausedAt: Record<string, never> | null;
-            cancelledAt: Record<string, never> | null;
+            nextRetryAt: string | null;
+            lastFailureReason: string | null;
+            activatedAt: string | null;
+            pausedAt: string | null;
+            cancelledAt: string | null;
             createdAt: string;
             updatedAt: string;
         };
@@ -3700,8 +3700,8 @@ export interface components {
             grandTotal: string;
             refundedTotal: string;
             fulfilmentMethod: string;
-            paymentStatus: Record<string, never> | null;
-            fulfilmentStatus: Record<string, never> | null;
+            paymentStatus: string | null;
+            fulfilmentStatus: string | null;
             hasRxLines: boolean;
             itemCount: number;
             placedAt: string;
@@ -3715,18 +3715,18 @@ export interface components {
             currency: string;
             reason: string;
             status: string;
-            providerRef: Record<string, never> | null;
-            failureReason: Record<string, never> | null;
+            providerRef: string | null;
+            failureReason: string | null;
             requestedBy: string;
             createdAt: string;
-            processedAt: Record<string, never> | null;
+            processedAt: string | null;
         };
         FulfilmentEventResponse: {
             id: string;
             fulfilmentId: string;
             fromStatus: string;
             toStatus: string;
-            actorUserId: Record<string, never> | null;
+            actorUserId: string | null;
             metadata: Record<string, never> | null;
             createdAt: string;
         };
@@ -3738,8 +3738,8 @@ export interface components {
             grandTotal: string;
             refundedTotal: string;
             fulfilmentMethod: string;
-            paymentStatus: Record<string, never> | null;
-            fulfilmentStatus: Record<string, never> | null;
+            paymentStatus: string | null;
+            fulfilmentStatus: string | null;
             hasRxLines: boolean;
             itemCount: number;
             placedAt: string;
@@ -3748,11 +3748,11 @@ export interface components {
             taxTotal: string;
             shippingTotal: string;
             shippingAddress?: components["schemas"]["ShippingAddressResponse"] | null;
-            prescriptionStatus: Record<string, never> | null;
-            reservationExpiresAt: Record<string, never> | null;
-            paidAt: Record<string, never> | null;
-            cancelledAt: Record<string, never> | null;
-            cancelReason: Record<string, never> | null;
+            prescriptionStatus: string | null;
+            reservationExpiresAt: string | null;
+            paidAt: string | null;
+            cancelledAt: string | null;
+            cancelReason: string | null;
             items: components["schemas"]["OrderItemResponse"][];
             payment?: components["schemas"]["PaymentResponse"] | null;
             refunds: components["schemas"]["OrderRefundResponse"][];
@@ -3776,9 +3776,9 @@ export interface components {
             orderStatus: string;
             method: string;
             status: string;
-            trackingNumber: Record<string, never> | null;
-            trackingUrl: Record<string, never> | null;
-            collectedBy: Record<string, never> | null;
+            trackingNumber: string | null;
+            trackingUrl: string | null;
+            collectedBy: string | null;
             pickupVerified: boolean;
             createdAt: string;
             items: components["schemas"]["FulfilmentPickItemResponse"][];
@@ -3789,9 +3789,9 @@ export interface components {
             orderStatus: string;
             method: string;
             status: string;
-            trackingNumber: Record<string, never> | null;
-            trackingUrl: Record<string, never> | null;
-            collectedBy: Record<string, never> | null;
+            trackingNumber: string | null;
+            trackingUrl: string | null;
+            collectedBy: string | null;
             pickupVerified: boolean;
             createdAt: string;
             items: components["schemas"]["FulfilmentPickItemResponse"][];
@@ -3805,7 +3805,7 @@ export interface components {
             catalogStatus: string;
             published: boolean;
             category: components["schemas"]["ProductCategoryRefResponse"];
-            fromPrice: Record<string, never> | null;
+            fromPrice: string | null;
             currency: string | null;
             variantCount: number;
             primaryImage?: components["schemas"]["ProductMediaResponse"] | null;
@@ -3846,15 +3846,15 @@ export interface components {
             requiresPrescription: boolean;
             featured: boolean;
             purchasable: boolean;
-            fromPrice: Record<string, never> | null;
+            fromPrice: string | null;
             currency: string | null;
-            externalUrl: Record<string, never> | null;
-            buttonText: Record<string, never> | null;
+            externalUrl: string | null;
+            buttonText: string | null;
             category: components["schemas"]["ProductCategoryRefResponse"];
             primaryImage?: components["schemas"]["ProductMediaResponse"] | null;
             descriptionMd: string | null;
             requiresPetClaim: boolean;
-            pricingMode: Record<string, never> | null;
+            pricingMode: string | null;
             published: boolean;
             facets: components["schemas"]["ProductFacetsResponse"];
             variants: components["schemas"]["ProductVariantResponse"][];
@@ -3864,8 +3864,8 @@ export interface components {
             slots: components["schemas"]["ProductSlotResponse"][];
             catalogStatus: string;
             publishedAt: string | null;
-            archivedAt: Record<string, never> | null;
-            reviewRequestedAt: Record<string, never> | null;
+            archivedAt: string | null;
+            reviewRequestedAt: string | null;
             downloadFiles: components["schemas"]["AdminDownloadFileResponse"][];
             blockers: components["schemas"]["SellabilityBlockerResponse"][];
         };
@@ -3879,8 +3879,8 @@ export interface components {
             delta: number;
             resultingQuantity: number;
             reasonCode: string;
-            note: Record<string, never> | null;
-            actorUserId: Record<string, never> | null;
+            note: string | null;
+            actorUserId: string | null;
             createdAt: string;
         };
         ProductVariantStockAdjustmentResponse: {
@@ -3903,7 +3903,7 @@ export interface components {
             productCount: number;
             children: components["schemas"]["ProductCategoryTreeNodeResponse"][];
             description: string | null;
-            parentId: Record<string, never> | null;
+            parentId: string | null;
         };
         CatalogFacetResponse: {
             id: string;
@@ -3937,7 +3937,7 @@ export interface components {
             status: string;
         };
         SignUploadResultResponse: {
-            uploadId: Record<string, never> | null;
+            uploadId: string | null;
             objectKey: string;
             uploadUrl: string;
             /** @enum {string} */
@@ -3951,7 +3951,7 @@ export interface components {
         };
         AppointmentRequestResponse: {
             id: string;
-            userId: Record<string, never> | null;
+            userId: string | null;
             contactName: string;
             contactPhone: string;
             contactEmail: string;
@@ -3967,7 +3967,7 @@ export interface components {
         };
         IntakeSubmissionResponse: {
             id: string;
-            userId: Record<string, never> | null;
+            userId: string | null;
             contactName: string;
             contactPhone: string;
             contactEmail: string;
@@ -3999,14 +3999,14 @@ export interface components {
         };
         HistoryUploadResponse: {
             id: string;
-            appointmentRequestId: Record<string, never> | null;
-            intakeSubmissionId: Record<string, never> | null;
+            appointmentRequestId: string | null;
+            intakeSubmissionId: string | null;
             fileName?: string;
             mimeType: string;
             byteSize: number;
-            uploadedByUserId: Record<string, never> | null;
+            uploadedByUserId: string | null;
             status: string;
-            rejectionReason: Record<string, never> | null;
+            rejectionReason: string | null;
             createdAt: string;
         };
         UploadUrlResponse: {
@@ -4025,7 +4025,7 @@ export interface components {
         };
         ClientResponse: {
             id: string;
-            userId: Record<string, never> | null;
+            userId: string | null;
             displayName: string;
             email?: string;
             phone: string;
@@ -4058,7 +4058,7 @@ export interface components {
         };
         ClientDetailResponse: {
             id: string;
-            userId: Record<string, never> | null;
+            userId: string | null;
             displayName: string;
             email?: string;
             phone: string;
@@ -4081,7 +4081,7 @@ export interface components {
             mimeType: string;
             byteSize: number;
             source: string;
-            uploadedByUserId: Record<string, never> | null;
+            uploadedByUserId: string | null;
             visitDate?: string;
             summary?: string;
             createdAt: string;
@@ -4093,7 +4093,7 @@ export interface components {
             mimeType: string;
             byteSize: number;
             source: string;
-            uploadedByUserId: Record<string, never> | null;
+            uploadedByUserId: string | null;
             visitDate?: string;
             summary?: string;
             createdAt: string;
@@ -4104,7 +4104,7 @@ export interface components {
         PrimaryVeterinarianLinkResponse: {
             veterinarianUserId: string;
             effectiveFrom: string;
-            effectiveTo: Record<string, never> | null;
+            effectiveTo: string | null;
         };
         PrescriptionQueueItemResponse: {
             id: string;
@@ -4115,10 +4115,10 @@ export interface components {
             veterinarianUserId: string;
             /** @enum {string} */
             status: "pending" | "approved" | "rejected" | "queried";
-            ownerNote: Record<string, never> | null;
+            ownerNote: string | null;
             requestedAt: string;
-            decidedAt: Record<string, never> | null;
-            decidedBy: Record<string, never> | null;
+            decidedAt: string | null;
+            decidedBy: string | null;
             createdAt: string;
             petName?: string;
             clientName?: string;
@@ -4136,8 +4136,8 @@ export interface components {
             prescriptionRequestId: string;
             /** @enum {string} */
             decision: "approve" | "reject" | "query";
-            reasonCode: Record<string, never> | null;
-            reasonText: Record<string, never> | null;
+            reasonCode: string | null;
+            reasonText: string | null;
             decidedBy: string;
             decidedAt: string;
         };
@@ -4157,10 +4157,10 @@ export interface components {
             veterinarianUserId: string;
             /** @enum {string} */
             status: "pending" | "approved" | "rejected" | "queried";
-            ownerNote: Record<string, never> | null;
+            ownerNote: string | null;
             requestedAt: string;
-            decidedAt: Record<string, never> | null;
-            decidedBy: Record<string, never> | null;
+            decidedAt: string | null;
+            decidedBy: string | null;
             createdAt: string;
             pet: components["schemas"]["PrescriptionPetRefResponse"];
             client?: components["schemas"]["PrescriptionClientRefResponse"];
@@ -4177,10 +4177,10 @@ export interface components {
             veterinarianUserId: string;
             /** @enum {string} */
             status: "pending" | "approved" | "rejected" | "queried";
-            ownerNote: Record<string, never> | null;
+            ownerNote: string | null;
             requestedAt: string;
-            decidedAt: Record<string, never> | null;
-            decidedBy: Record<string, never> | null;
+            decidedAt: string | null;
+            decidedBy: string | null;
             createdAt: string;
         };
         ChatWebSessionResponse: {
@@ -4223,9 +4223,9 @@ export interface components {
             id: string;
             title: string;
             category: string;
-            source: Record<string, never> | null;
+            source: string | null;
             status: string;
-            effectiveDate: Record<string, never> | null;
+            effectiveDate: string | null;
             version: number;
             chunkCount: number;
             findings: components["schemas"]["AiFindingResponse"][];
@@ -4234,7 +4234,7 @@ export interface components {
         };
         AiDocumentPageResponse: {
             items: components["schemas"]["AiDocumentSummaryResponse"][];
-            cursor: Record<string, never> | null;
+            cursor: string | null;
             hasMore: boolean;
         };
         TelegramAckResponse: {
@@ -4317,9 +4317,9 @@ export interface components {
             id: string;
             email: string;
             status: string;
-            source: Record<string, never> | null;
+            source: string | null;
             consentedAt: string;
-            confirmedAt: Record<string, never> | null;
+            confirmedAt: string | null;
             createdAt: string;
         };
         PaginationMetaResponse: {
@@ -4371,21 +4371,21 @@ export interface components {
             status: "queued" | "sending" | "failed" | "sent" | "dead" | "suppressed";
             attempts: number;
             nextAttemptAt: string;
-            providerMessageId: Record<string, never> | null;
-            lastError: Record<string, never> | null;
-            correlationType: Record<string, never> | null;
-            correlationId: Record<string, never> | null;
-            eventId: Record<string, never> | null;
+            providerMessageId: string | null;
+            lastError: string | null;
+            correlationType: string | null;
+            correlationId: string | null;
+            eventId: string | null;
             createdAt: string;
-            sentAt: Record<string, never> | null;
+            sentAt: string | null;
         };
         AuditLogEntryResponse: {
             id: string;
-            actorUserId: Record<string, never> | null;
+            actorUserId: string | null;
             actorRoles?: string[];
             action: string;
             entityType: string;
-            entityId: Record<string, never> | null;
+            entityId: string | null;
             requestId?: Record<string, never> | null;
             ipHash?: Record<string, never> | null;
             diff?: Record<string, never> | null;
@@ -4562,7 +4562,7 @@ export interface components {
             published: boolean;
             sortOrder: number;
             photo?: components["schemas"]["MediaImageResponse"];
-            photoStatus: Record<string, never> | null;
+            photoStatus: string | null;
         };
         AdminHourExceptionResponse: {
             id: string;
@@ -4617,12 +4617,12 @@ export interface components {
             id: string;
             email: string;
             displayName: string | null;
-            phone: Record<string, never> | null;
+            phone: string | null;
             status: string;
             roles: string[];
-            lastLoginAt: Record<string, never> | null;
+            lastLoginAt: string | null;
             createdAt: string;
-            staffProfileId: Record<string, never> | null;
+            staffProfileId: string | null;
         };
         StaffInvitationIssuedResponse: {
             userId: string;

@@ -1,3 +1,5 @@
+import { notifySessionExpired } from "@/shared/lib/session-events";
+
 import { AppError, parseErrorEnvelope } from "./errors";
 
 export interface ApiFetchOptions extends Omit<RequestInit, "body"> {
@@ -106,6 +108,15 @@ export async function apiFetch<T>(
       requestId: responseRequestId,
       retryAfter,
     });
+    // Protected BFF calls return 401 when the opaque session is gone, expired
+    // or revoked. Do not trigger this for wrong-password login failures.
+    if (
+      response.status === 401 &&
+      error.code !== "INVALID_CREDENTIALS" &&
+      typeof window !== "undefined"
+    ) {
+      notifySessionExpired();
+    }
     throw error;
   }
 

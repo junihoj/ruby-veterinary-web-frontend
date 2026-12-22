@@ -45,6 +45,7 @@ export interface StaffLoginFormProps {
 export function StaffLoginForm({ phone, phoneHref }: StaffLoginFormProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const sessionExpired = searchParams.get("reason") === "session-expired";
   const queryClient = useQueryClient();
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -96,6 +97,16 @@ export function StaffLoginForm({ phone, phoneHref }: StaffLoginFormProps) {
             This sign-in is for clinic staff accounts only.
           </p>
         </div>
+
+        {sessionExpired && !serverError ? (
+          <p
+            role="status"
+            className="flex items-start gap-2 rounded-md border border-warning-border bg-warning-bg p-3 text-sm text-warning"
+          >
+            <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+            Your session ended. Sign in again to continue.
+          </p>
+        ) : null}
 
         {serverError ? (
           <Alert variant="destructive" role="alert">

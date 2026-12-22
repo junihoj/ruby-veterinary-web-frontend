@@ -39,6 +39,18 @@ describe("sanitizeReturnTo", () => {
     expect(buildStaffLoginHref("//evil.example")).toBe(
       "/staff/login?returnTo=%2Fstaff",
     );
+    expect(
+      buildLoginHref("/account/pets", "/account", {
+        reason: "session-expired",
+      }),
+    ).toBe("/login?returnTo=%2Faccount%2Fpets&reason=session-expired");
+    expect(
+      buildStaffLoginHref("/staff/alerts", "/staff", {
+        reason: "session-expired",
+      }),
+    ).toBe(
+      "/staff/login?returnTo=%2Fstaff%2Falerts&reason=session-expired",
+    );
   });
 
   it("resolves post-login destinations for the account kind", () => {

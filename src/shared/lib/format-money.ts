@@ -1,5 +1,5 @@
-/** Format a baseline price string + ISO currency for public cards. */
-export function formatBaselinePrice(
+/** Format a decimal amount string + ISO currency for public and account views. */
+export function formatMoney(
   amount: string | null | undefined,
   currency: string | null | undefined,
 ): string {
@@ -19,4 +19,14 @@ export function formatBaselinePrice(
   } catch {
     return `${code} ${numeric.toFixed(2)}`;
   }
+}
+
+export function formatBaselinePrice(
+  amount: string | null | undefined,
+  currency: string | null | undefined,
+): string {
+  if (amount === null || amount === undefined || amount.trim() === "") {
+    return "Pricing on request";
+  }
+  return formatMoney(amount, currency);
 }

@@ -345,6 +345,11 @@ export class SessionService {
     await this.store.set(sessionId, this.sealRecord(updated), ttlSeconds);
   }
 
+  /** Delete only the local session record (used when the API has already rejected the session). */
+  async removeSession(sessionId: string): Promise<void> {
+    await this.store.delete(sessionId).catch(() => undefined);
+  }
+
   /** Best-effort API logout, then delete the Redis record. Always clears local state. */
   async destroySession(
     sessionId: string,

@@ -13,10 +13,14 @@ export {
   verifyEmailHandler,
 } from "./api/server/handler";
 export {
+  expireSessionAndRedirect,
   getPagePermission,
+  getPageRequestContext,
   getPageSession,
+  getPageSessionState,
   requireClientPage,
   requireSessionPage,
   requireStaffPage,
   type PageGuardOptions,
+  type PageSessionState,
 } from "./api/server/page-guards";

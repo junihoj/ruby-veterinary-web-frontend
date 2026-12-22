@@ -22,11 +22,16 @@ const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
 export type BffAuthMode = "public" | "optional" | "session" | "client" | "staff";
 
+export interface BffRouteContext {
+  params?: Promise<Record<string, string>> | Record<string, string>;
+}
+
 export interface BffContext<TBody> {
   request: NextRequest;
   requestId: string;
   clientIp: string | null;
   userAgent: string | null;
+  params: Record<string, string>;
   sessionId: string | null;
   session: AuthSessionContext | null;
   sessionInvalid: boolean;
@@ -44,9 +49,14 @@ export interface BffHandlerOptions<TBody> {
   successStatus?: number;
 }
 
-type BffHandlerFn<TBody> = (context: BffContext<TBody>) => Promise<Response | unknown>;
+type BffHandlerFn<TBody> = (
+  context: BffContext<TBody>,
+) => Promise<Response | unknown>;
 
-export type BffRouteHandler = (request: NextRequest) => Promise<Response>;
+export type BffRouteHandler = (
+  request: NextRequest,
+  context?: BffRouteContext,
+) => Promise<Response>;
 
 function finalizeResponse(response: Response, requestId: string): Response {
   const headers = new Headers(response.headers);
@@ -98,27 +108,43 @@ function errorResponse(error: unknown, requestId: string): Response {
   });
 }
 
-function validationDetails(error: { issues: Array<{ path: PropertyKey[]; message: string }> }) {
+function validationDetails(
+  error: { issues: Array<{ path: PropertyKey[]; message: string }> },
+) {
   return error.issues.map((issue) => ({
     field: issue.path.map(String).join("."),
     issue: issue.message,
   }));
 }
 
+async function resolveParams(
+  context?: BffRouteContext,
+): Promise<Record<string, string>> {
+  if (!context?.params) return {};
+  const resolved = await context.params;
+  return resolved ?? {};
+}
+
 /**
  * Wrap a BFF route handler with the shared pipeline:
- * request ID → CSP-exempt JSON response → CSRF → Zod body validation →
- * session resolution/guard → handler → no-store response.
+ * request ID → params → CSRF → Zod body validation → session resolution/guard
+ * → handler → no-store response.
  */
 export function createBffHandler<TBody = undefined>(
   options: BffHandlerOptions<TBody>,
   handler: BffHandlerFn<TBody>,
 ): BffRouteHandler {
-  return async function handleBff(request: NextRequest): Promise<Response> {
+  return async function handleBff(
+    request: NextRequest,
+    routeContext?: BffRouteContext,
+  ): Promise<Response> {
     const requestId = resolveRequestId(request.headers.get("x-request-id"));
+    const authMode = options.auth ?? "public";
+    let sessionId: string | null = null;
 
     try {
       const env = getServerEnv();
+      const params = await resolveParams(routeContext);
       const method = request.method.toUpperCase();
 
       if (!SAFE_METHODS.has(method) && options.csrf !== false) {
@@ -148,9 +174,8 @@ export function createBffHandler<TBody = undefined>(
         body = parsed.data;
       }
 
-      const authMode = options.auth ?? "public";
       const cookieName = getSessionCookieName(env.NODE_ENV);
-      const sessionId = readSessionCookieValue(
+      sessionId = readSessionCookieValue(
         request.cookies.get(cookieName)?.value,
       );
       const clientIp = resolveClientIp(
@@ -183,7 +208,11 @@ export function createBffHandler<TBody = undefined>(
         }
       }
 
-      if (authMode === "session" || authMode === "client" || authMode === "staff") {
+      if (
+        authMode === "session" ||
+        authMode === "client" ||
+        authMode === "staff"
+      ) {
         if (!session) {
           throw sessionId && sessionInvalid
             ? AppError.unauthenticated(
@@ -211,6 +240,7 @@ export function createBffHandler<TBody = undefined>(
         requestId,
         clientIp,
         userAgent,
+        params,
         sessionId,
         session,
         sessionInvalid,
@@ -229,6 +259,25 @@ export function createBffHandler<TBody = undefined>(
       }
       return finalizeResponse(response, requestId);
     } catch (error) {
+      // If a protected call reached the API with a cached token that the API
+      // now rejects (revoked/expired/disabled), remove the local record and
+      // normalise the public error so the client can show session-expired UX.
+      if (
+        error instanceof AppError &&
+        error.status === 401 &&
+        authMode !== "public" &&
+        sessionId
+      ) {
+        await getSessionService().removeSession(sessionId);
+        const normalized = new AppError({
+          code: ERROR_CODES.SESSION_EXPIRED,
+          message: "Your session has ended. Please sign in again.",
+          status: 401,
+          requestId: error.requestId || requestId,
+          cause: error,
+        });
+        return errorResponse(normalized, requestId);
+      }
       return errorResponse(error, requestId);
     }
   };

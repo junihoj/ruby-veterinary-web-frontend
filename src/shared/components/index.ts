@@ -4,6 +4,10 @@
  */
 export * from "./ui";
 export { ClinicHoursChip, type ClinicHoursChipProps } from "./clinic/clinic-hours-chip";
+export {
+  ConfirmDialog,
+  type ConfirmDialogProps,
+} from "./clinic/confirm-dialog";
 export { EmergencyCallBar, type EmergencyCallBarProps } from "./clinic/emergency-call-bar";
 export { JsonLd, type JsonLdProps } from "./clinic/json-ld";
 export { MarkdownBody, type MarkdownBodyProps } from "./clinic/markdown-body";

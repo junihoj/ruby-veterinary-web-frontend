@@ -139,6 +139,11 @@ export function isNotFoundError(error: unknown): error is AppError {
   return error instanceof AppError && error.status === 404;
 }
 
+/** True when an error is an authentication/session failure (401). */
+export function isSessionInvalidError(error: unknown): error is AppError {
+  return error instanceof AppError && error.status === 401;
+}
+
 /** True when an error represents an upstream outage or retryable failure. */
 export function isDegradedError(error: unknown): boolean {
   if (!(error instanceof AppError)) return false;

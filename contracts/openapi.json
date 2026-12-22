@@ -19520,7 +19520,7 @@
             "type": "boolean"
           },
           "fromPrice": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "currency": {
@@ -19528,11 +19528,11 @@
             "nullable": true
           },
           "externalUrl": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "buttonText": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "category": {
@@ -19634,7 +19634,7 @@
             "type": "string"
           },
           "compareAtPrice": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "currency": {
@@ -19653,7 +19653,7 @@
             "type": "boolean"
           },
           "weightGrams": {
-            "type": "object",
+            "type": "number",
             "nullable": true
           },
           "optionValues": {
@@ -19738,7 +19738,7 @@
             "type": "string"
           },
           "fromPrice": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "sortOrder": {
@@ -19770,14 +19770,14 @@
             "type": "string"
           },
           "variantId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "quantity": {
             "type": "number"
           },
           "priceOverride": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           }
         },
@@ -19867,7 +19867,7 @@
             "type": "boolean"
           },
           "fromPrice": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "currency": {
@@ -19875,11 +19875,11 @@
             "nullable": true
           },
           "externalUrl": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "buttonText": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "category": {
@@ -19902,7 +19902,7 @@
             "type": "boolean"
           },
           "pricingMode": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "published": {
@@ -20002,7 +20002,7 @@
             "type": "string"
           },
           "variantId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "name": {
@@ -20012,7 +20012,7 @@
             "type": "string"
           },
           "variantName": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "productType": {
@@ -20034,7 +20034,7 @@
             "type": "string"
           },
           "petId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "addedAt": {
@@ -20069,7 +20069,7 @@
         "type": "object",
         "properties": {
           "id": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "status": {
@@ -20104,7 +20104,7 @@
         "type": "object",
         "properties": {
           "variantId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "quantity": {
@@ -20233,7 +20233,7 @@
             "type": "string"
           },
           "variantId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "name": {
@@ -20249,7 +20249,7 @@
             "type": "string"
           },
           "petId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "components": {
@@ -20284,50 +20284,50 @@
             "type": "string"
           },
           "carrier": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "trackingNumber": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "trackingUrl": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "pickupCode": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "collectedBy": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "pickupVerified": {
             "type": "boolean"
           },
           "estimatedReadyAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "packedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "shippedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "readyAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "pickedUpAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "completedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           }
         },
@@ -20368,26 +20368,26 @@
             "type": "string"
           },
           "gatewayPaymentRef": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "checkoutUrl": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "refundedAmount": {
             "type": "string"
           },
           "failureCode": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "failureReason": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "capturedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           }
         },
@@ -20418,11 +20418,11 @@
             "type": "number"
           },
           "maxDownloads": {
-            "type": "object",
+            "type": "number",
             "nullable": true
           },
           "expiresAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "revoked": {
@@ -20475,18 +20475,18 @@
             ]
           },
           "prescriptionStatus": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "paymentUrl": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "hasRxLines": {
             "type": "boolean"
           },
           "reservationExpiresAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "refundedTotal": {
@@ -20568,15 +20568,15 @@
             "type": "number"
           },
           "maxDownloads": {
-            "type": "object",
+            "type": "number",
             "nullable": true
           },
           "remainingDownloads": {
-            "type": "object",
+            "type": "number",
             "nullable": true
           },
           "expiresAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "revoked": {
@@ -20637,7 +20637,7 @@
             "type": "string"
           },
           "petId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "frequency": {
@@ -20650,7 +20650,7 @@
             "type": "string"
           },
           "cancelReason": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "hasAuthorization": {
@@ -20660,23 +20660,23 @@
             "type": "number"
           },
           "nextRetryAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "lastFailureReason": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "activatedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "pausedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "cancelledAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "createdAt": {
@@ -20790,11 +20790,11 @@
             "type": "string"
           },
           "paymentStatus": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "fulfilmentStatus": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "hasRxLines": {
@@ -20851,11 +20851,11 @@
             "type": "string"
           },
           "providerRef": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "failureReason": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "requestedBy": {
@@ -20865,7 +20865,7 @@
             "type": "string"
           },
           "processedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           }
         },
@@ -20900,7 +20900,7 @@
             "type": "string"
           },
           "actorUserId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "metadata": {
@@ -20946,11 +20946,11 @@
             "type": "string"
           },
           "paymentStatus": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "fulfilmentStatus": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "hasRxLines": {
@@ -20984,23 +20984,23 @@
             ]
           },
           "prescriptionStatus": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "reservationExpiresAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "paidAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "cancelledAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "cancelReason": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "items": {
@@ -21129,15 +21129,15 @@
             "type": "string"
           },
           "trackingNumber": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "trackingUrl": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "collectedBy": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "pickupVerified": {
@@ -21186,15 +21186,15 @@
             "type": "string"
           },
           "trackingNumber": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "trackingUrl": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "collectedBy": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "pickupVerified": {
@@ -21253,7 +21253,7 @@
             "$ref": "#/components/schemas/ProductCategoryRefResponse"
           },
           "fromPrice": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "currency": {
@@ -21418,7 +21418,7 @@
             "type": "boolean"
           },
           "fromPrice": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "currency": {
@@ -21426,11 +21426,11 @@
             "nullable": true
           },
           "externalUrl": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "buttonText": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "category": {
@@ -21453,7 +21453,7 @@
             "type": "boolean"
           },
           "pricingMode": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "published": {
@@ -21500,11 +21500,11 @@
             "nullable": true
           },
           "archivedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "reviewRequestedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "downloadFiles": {
@@ -21590,11 +21590,11 @@
             "type": "string"
           },
           "note": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "actorUserId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "createdAt": {
@@ -21690,7 +21690,7 @@
             "nullable": true
           },
           "parentId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           }
         },
@@ -21827,7 +21827,7 @@
         "type": "object",
         "properties": {
           "uploadId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "objectKey": {
@@ -21880,7 +21880,7 @@
             "type": "string"
           },
           "userId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "contactName": {
@@ -21941,7 +21941,7 @@
             "type": "string"
           },
           "userId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "contactName": {
@@ -22064,11 +22064,11 @@
             "type": "string"
           },
           "appointmentRequestId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "intakeSubmissionId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "fileName": {
@@ -22081,14 +22081,14 @@
             "type": "number"
           },
           "uploadedByUserId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "status": {
             "type": "string"
           },
           "rejectionReason": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "createdAt": {
@@ -22166,7 +22166,7 @@
             "type": "string"
           },
           "userId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "displayName": {
@@ -22284,7 +22284,7 @@
             "type": "string"
           },
           "userId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "displayName": {
@@ -22368,7 +22368,7 @@
             "type": "string"
           },
           "uploadedByUserId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "visitDate": {
@@ -22414,7 +22414,7 @@
             "type": "string"
           },
           "uploadedByUserId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "visitDate": {
@@ -22460,7 +22460,7 @@
             "type": "string"
           },
           "effectiveTo": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           }
         },
@@ -22504,18 +22504,18 @@
             ]
           },
           "ownerNote": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "requestedAt": {
             "type": "string"
           },
           "decidedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "decidedBy": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "createdAt": {
@@ -22591,11 +22591,11 @@
             ]
           },
           "reasonCode": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "reasonText": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "decidedBy": {
@@ -22676,18 +22676,18 @@
             ]
           },
           "ownerNote": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "requestedAt": {
             "type": "string"
           },
           "decidedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "decidedBy": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "createdAt": {
@@ -22767,18 +22767,18 @@
             ]
           },
           "ownerNote": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "requestedAt": {
             "type": "string"
           },
           "decidedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "decidedBy": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "createdAt": {
@@ -22958,14 +22958,14 @@
             "type": "string"
           },
           "source": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "status": {
             "type": "string"
           },
           "effectiveDate": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "version": {
@@ -23011,7 +23011,7 @@
             }
           },
           "cursor": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "hasMore": {
@@ -23357,14 +23357,14 @@
             "type": "string"
           },
           "source": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "consentedAt": {
             "type": "string"
           },
           "confirmedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "createdAt": {
@@ -23557,30 +23557,30 @@
             "type": "string"
           },
           "providerMessageId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "lastError": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "correlationType": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "correlationId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "eventId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "createdAt": {
             "type": "string"
           },
           "sentAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           }
         },
@@ -23608,7 +23608,7 @@
             "type": "string"
           },
           "actorUserId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "actorRoles": {
@@ -23624,7 +23624,7 @@
             "type": "string"
           },
           "entityId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "requestId": {
@@ -24359,7 +24359,7 @@
             "$ref": "#/components/schemas/MediaImageResponse"
           },
           "photoStatus": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           }
         },
@@ -24598,7 +24598,7 @@
             "nullable": true
           },
           "phone": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "status": {
@@ -24611,14 +24611,14 @@
             }
           },
           "lastLoginAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "createdAt": {
             "type": "string"
           },
           "staffProfileId": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           }
         },
