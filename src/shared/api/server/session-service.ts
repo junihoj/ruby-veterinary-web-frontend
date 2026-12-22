@@ -318,6 +318,33 @@ export class SessionService {
     return session.accessExpiresAt - this.now() > this.refreshSkewMs;
   }
 
+  /**
+   * Update the cached emailVerified flag after a successful verification.
+   * Preserves the session TTL and sealed tokens without forcing a refresh.
+   */
+  async markEmailVerified(sessionId: string): Promise<void> {
+    const stored = await this.store.get(sessionId).catch(() => null);
+    if (!stored) return;
+    let session: SessionRecord;
+    try {
+      session = this.openRecord(stored);
+    } catch {
+      return;
+    }
+    if (session.emailVerified) return;
+    const now = this.now();
+    const updated: SessionRecord = {
+      ...session,
+      emailVerified: true,
+      lastSeenAt: now,
+    };
+    const ttlSeconds = Math.max(
+      1,
+      Math.ceil((updated.refreshExpiresAt - now) / 1000),
+    );
+    await this.store.set(sessionId, this.sealRecord(updated), ttlSeconds);
+  }
+
   /** Best-effort API logout, then delete the Redis record. Always clears local state. */
   async destroySession(
     sessionId: string,

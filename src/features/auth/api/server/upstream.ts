@@ -28,18 +28,34 @@ export const upstreamLoginResponseSchema = z.object({
 });
 
 export type UpstreamLoginResponse = z.infer<typeof upstreamLoginResponseSchema>;
+export type UpstreamAuthUser = z.infer<typeof upstreamAuthUserSchema>;
 
-export interface LoginUpstreamInput {
-  email: string;
-  password: string;
+export interface AuthUpstreamContext {
   requestId: string;
   clientIp: string | null;
   userAgent: string | null;
 }
 
+export interface LoginUpstreamInput extends AuthUpstreamContext {
+  email: string;
+  password: string;
+}
+
+function invalidResponse(requestId: string, details?: unknown): AppError {
+  return new AppError({
+    code: "UPSTREAM_INVALID_RESPONSE",
+    message:
+      "The clinic service returned an unexpected response. Please try again shortly.",
+    status: 503,
+    requestId,
+    retryAfter: 2,
+    ...(details !== undefined ? { details } : {}),
+  });
+}
+
 /**
  * Feature-owned Nest client for auth operations not covered by the shared
- * session core (login today; register/password flows arrive in Phase 1).
+ * session core.
  */
 export async function loginUpstream(
   input: LoginUpstreamInput,
@@ -54,19 +70,105 @@ export async function loginUpstream(
   });
   const parsed = upstreamLoginResponseSchema.safeParse(response);
   if (!parsed.success) {
-    throw new AppError({
-      code: "UPSTREAM_INVALID_RESPONSE",
-      message:
-        "The clinic service returned an unexpected response. Please try again shortly.",
-      status: 503,
-      requestId: input.requestId,
-      retryAfter: 2,
-      details: parsed.error.issues.map((issue) => ({
+    throw invalidResponse(
+      input.requestId,
+      parsed.error.issues.map((issue) => ({
         field: issue.path.join("."),
         issue: issue.message,
       })),
-    });
+    );
   }
+  return parsed.data;
+}
+
+export async function registerUpstream(
+  input: {
+    email: string;
+    password: string;
+    displayName?: string;
+    phone?: string;
+  },
+  context: AuthUpstreamContext,
+): Promise<UpstreamAuthUser> {
+  const response = await upstreamRequest<unknown>({
+    method: "POST",
+    path: "/auth/register",
+    body: {
+      email: input.email,
+      password: input.password,
+      ...(input.displayName ? { displayName: input.displayName } : {}),
+      ...(input.phone ? { phone: input.phone } : {}),
+    },
+    requestId: context.requestId,
+    clientIp: context.clientIp,
+    userAgent: context.userAgent,
+  });
+  const parsed = upstreamAuthUserSchema.safeParse(response);
+  if (!parsed.success) throw invalidResponse(context.requestId);
+  return parsed.data;
+}
+
+export async function forgotPasswordUpstream(
+  input: { email: string },
+  context: AuthUpstreamContext,
+): Promise<{ status: "accepted" }> {
+  const response = await upstreamRequest<unknown>({
+    method: "POST",
+    path: "/auth/password/forgot",
+    body: { email: input.email },
+    requestId: context.requestId,
+    clientIp: context.clientIp,
+    userAgent: context.userAgent,
+  });
+  const parsed = z.object({ status: z.literal("accepted") }).safeParse(response);
+  if (!parsed.success) throw invalidResponse(context.requestId);
+  return parsed.data;
+}
+
+export async function resetPasswordUpstream(
+  input: { token: string; newPassword: string },
+  context: AuthUpstreamContext,
+): Promise<void> {
+  await upstreamRequest<null>({
+    method: "POST",
+    path: "/auth/password/reset",
+    body: { token: input.token, newPassword: input.newPassword },
+    requestId: context.requestId,
+    clientIp: context.clientIp,
+    userAgent: context.userAgent,
+  });
+}
+
+export async function verifyEmailUpstream(
+  input: { token: string },
+  context: AuthUpstreamContext,
+): Promise<{ status: "verified" }> {
+  const response = await upstreamRequest<unknown>({
+    method: "POST",
+    path: "/auth/email/verify",
+    body: { token: input.token },
+    requestId: context.requestId,
+    clientIp: context.clientIp,
+    userAgent: context.userAgent,
+  });
+  const parsed = z.object({ status: z.literal("verified") }).safeParse(response);
+  if (!parsed.success) throw invalidResponse(context.requestId);
+  return parsed.data;
+}
+
+export async function resendEmailVerificationUpstream(
+  context: AuthUpstreamContext & { accessToken: string },
+): Promise<{ status: "accepted" }> {
+  const response = await upstreamRequest<unknown>({
+    method: "POST",
+    path: "/auth/email/resend",
+    accessToken: context.accessToken,
+    requestId: context.requestId,
+    clientIp: context.clientIp,
+    userAgent: context.userAgent,
+  });
+  const parsed = z.object({ status: z.literal("accepted") }).safeParse(response);
+  if (!parsed.success) throw invalidResponse(context.requestId);
   return parsed.data;
 }
 

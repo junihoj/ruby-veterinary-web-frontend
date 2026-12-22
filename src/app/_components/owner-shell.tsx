@@ -3,13 +3,13 @@ import type { ReactNode } from "react";
 import { MapPin, Phone } from "lucide-react";
 
 import { ChatMount } from "@/components/chat/ChatMount";
+import { EmailVerificationBanner } from "@/features/auth";
+import { NewsletterForm } from "@/features/publishing";
 import { ClinicHoursChip, EmergencyCallBar } from "@/shared/components";
 import {
-  CLINIC_TIMEZONE,
-  DEFAULT_CLINIC_HOURS,
-  getClinicDetails,
-} from "@/shared/config/clinic";
-import { getClinicOpenStatus } from "@/shared/lib/clinic-hours";
+  getFallbackClinicShellData,
+  type ClinicShellData,
+} from "@/shared/config/clinic-shell";
 
 import { OwnerAccountMenu } from "./owner-account-menu";
 
@@ -24,13 +24,14 @@ const NAV_LINKS = [
  * Owner-facing shell for public and account pages. Emergency phone, open/closed
  * state and location are static markup rendered before any client island.
  */
-export function OwnerShell({ children }: { children: ReactNode }) {
-  const clinic = getClinicDetails();
-  const status = getClinicOpenStatus(
-    new Date(),
-    DEFAULT_CLINIC_HOURS,
-    CLINIC_TIMEZONE,
-  );
+export function OwnerShell({
+  children,
+  clinic = getFallbackClinicShellData(),
+}: {
+  children: ReactNode;
+  clinic?: ClinicShellData;
+}) {
+  const status = clinic.hoursStatus;
 
   return (
     <div className="flex min-h-dvh flex-col bg-bg-primary pb-24 md:pb-0">
@@ -88,7 +89,7 @@ export function OwnerShell({ children }: { children: ReactNode }) {
         <div className="container-clinic flex flex-wrap items-center gap-x-5 gap-y-1.5 py-2 text-sm text-text-secondary">
           <ClinicHoursChip status={status} />
           <span className="inline-flex items-center gap-1.5">
-            <MapPin aria-hidden="true" className="size-4 text-text-tertiary" />
+            <MapPin aria-hidden="true" className="size-4 text-text-secondary" />
             {clinic.address}
           </span>
           <span className="hidden text-text-secondary md:inline">
@@ -97,12 +98,17 @@ export function OwnerShell({ children }: { children: ReactNode }) {
         </div>
       </div>
 
+      <EmailVerificationBanner
+        phone={clinic.phone}
+        phoneHref={clinic.phoneHref}
+      />
+
       <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>
 
       <footer className="border-t border-border-primary bg-bg-secondary">
-        <div className="container-clinic grid gap-6 py-8 text-sm text-text-secondary sm:grid-cols-3">
+        <div className="container-clinic grid gap-6 py-8 text-sm text-text-secondary sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.4fr]">
           <div className="space-y-1.5">
             <p className="font-semibold text-text-primary">{clinic.name}</p>
             <p>{clinic.address}</p>
@@ -110,9 +116,7 @@ export function OwnerShell({ children }: { children: ReactNode }) {
           </div>
           <div className="space-y-1.5">
             <p className="font-medium text-text-primary">Opening hours</p>
-            <p>Monday–Friday: 09:00–18:00</p>
-            <p>Saturday: 09:00–13:00</p>
-            <p>Sunday: closed (emergency line 24/7)</p>
+            <p>{clinic.hoursSummary}</p>
           </div>
           <div className="space-y-1.5">
             <p className="font-medium text-text-primary">
@@ -134,6 +138,12 @@ export function OwnerShell({ children }: { children: ReactNode }) {
               </Link>
             </p>
           </div>
+          <NewsletterForm
+            source="footer"
+            phone={clinic.phone}
+            phoneHref={clinic.phoneHref}
+            variant="compact"
+          />
         </div>
       </footer>
 

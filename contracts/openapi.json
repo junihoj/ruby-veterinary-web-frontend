@@ -1744,6 +1744,71 @@
         "x-required-permissions": []
       }
     },
+    "/staff/{slug}": {
+      "get": {
+        "operationId": "getStaffProfile",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Staff profile",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/StaffProfileResponse"
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaResponse"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "RESOURCE_NOT_FOUND",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unhandled server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Single published staff profile by slug",
+        "tags": [
+          "Clinic"
+        ],
+        "security": [],
+        "x-required-permissions": []
+      }
+    },
     "/documents": {
       "get": {
         "operationId": "listDocuments",
@@ -18674,7 +18739,7 @@
             "type": "string"
           },
           "displayName": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "kind": {
@@ -18808,11 +18873,11 @@
             "type": "number"
           },
           "opensAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "closesAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "closed": {
@@ -18833,11 +18898,11 @@
             "type": "string"
           },
           "opensAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "closesAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "closed": {
@@ -18864,18 +18929,18 @@
             "type": "string"
           },
           "opensAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "closesAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "closed": {
             "type": "boolean"
           },
           "label": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           }
         },
@@ -18896,11 +18961,11 @@
             "type": "string"
           },
           "opensAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "closesAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "closed": {
@@ -18935,7 +19000,7 @@
             "type": "string"
           },
           "label": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           }
         },
@@ -19000,18 +19065,18 @@
             "type": "string"
           },
           "line2": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "city": {
             "type": "string"
           },
           "region": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "postalCode": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "country": {
@@ -19060,15 +19125,15 @@
             "type": "string"
           },
           "email": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "whatsappDisplay": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "mapUrl": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "socialLinks": {
@@ -19115,15 +19180,15 @@
             "type": "string"
           },
           "widthPx": {
-            "type": "object",
+            "type": "number",
             "nullable": true
           },
           "heightPx": {
-            "type": "object",
+            "type": "number",
             "nullable": true
           },
           "altText": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "decorative": {
@@ -19161,11 +19226,11 @@
             "type": "string"
           },
           "baselinePrice": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "currency": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "category": {
@@ -19205,11 +19270,11 @@
             "type": "string"
           },
           "baselinePrice": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "currency": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "category": {
@@ -19222,7 +19287,7 @@
             "$ref": "#/components/schemas/MediaImageResponse"
           },
           "descriptionMd": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "requiresAppointment": {
@@ -19248,6 +19313,9 @@
           "id": {
             "type": "string"
           },
+          "slug": {
+            "type": "string"
+          },
           "displayName": {
             "type": "string"
           },
@@ -19267,11 +19335,11 @@
             }
           },
           "bioMd": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "photoUrl": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "photo": {
@@ -19286,6 +19354,7 @@
         },
         "required": [
           "id",
+          "slug",
           "displayName",
           "title",
           "credentials",
@@ -19308,11 +19377,11 @@
             "type": "string"
           },
           "description": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "category": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "mimeType": {
@@ -19380,15 +19449,15 @@
             "type": "string"
           },
           "widthPx": {
-            "type": "object",
+            "type": "number",
             "nullable": true
           },
           "heightPx": {
-            "type": "object",
+            "type": "number",
             "nullable": true
           },
           "altText": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "decorative": {
@@ -19455,7 +19524,7 @@
             "nullable": true
           },
           "currency": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "externalUrl": {
@@ -19732,7 +19801,7 @@
             "type": "string"
           },
           "description": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "position": {
@@ -19802,7 +19871,7 @@
             "nullable": true
           },
           "currency": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "externalUrl": {
@@ -19826,7 +19895,7 @@
             ]
           },
           "descriptionMd": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "requiresPetClaim": {
@@ -21188,7 +21257,7 @@
             "nullable": true
           },
           "currency": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "variantCount": {
@@ -21353,7 +21422,7 @@
             "nullable": true
           },
           "currency": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "externalUrl": {
@@ -21377,7 +21446,7 @@
             ]
           },
           "descriptionMd": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "requiresPetClaim": {
@@ -21427,7 +21496,7 @@
             "type": "string"
           },
           "publishedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "archivedAt": {
@@ -21617,7 +21686,7 @@
             }
           },
           "description": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "parentId": {
@@ -22862,7 +22931,7 @@
             "type": "string"
           },
           "excerpt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "severity": {
@@ -23039,15 +23108,15 @@
             "type": "string"
           },
           "excerpt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "coverObjectKey": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "coverUrl": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "status": {
@@ -23066,7 +23135,7 @@
             "$ref": "#/components/schemas/ArticleAuthorResponse"
           },
           "publishedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "createdAt": {
@@ -23094,15 +23163,15 @@
         "type": "object",
         "properties": {
           "metaTitle": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "metaDescription": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "canonicalPath": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "noIndex": {
@@ -23126,23 +23195,23 @@
             "type": "string"
           },
           "url": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "widthPx": {
-            "type": "object",
+            "type": "number",
             "nullable": true
           },
           "heightPx": {
-            "type": "object",
+            "type": "number",
             "nullable": true
           },
           "altText": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "caption": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "decorative": {
@@ -23188,15 +23257,15 @@
             "type": "string"
           },
           "excerpt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "coverObjectKey": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "coverUrl": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "status": {
@@ -23215,7 +23284,7 @@
             "$ref": "#/components/schemas/ArticleAuthorResponse"
           },
           "publishedAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "createdAt": {
@@ -23319,7 +23388,7 @@
             "type": "number"
           },
           "cursor": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "hasMore": {
@@ -23392,7 +23461,7 @@
             "type": "string"
           },
           "description": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "sortOrder": {
@@ -24191,15 +24260,15 @@
             "type": "string"
           },
           "descriptionMd": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "baselinePrice": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "currency": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "category": {
@@ -24249,6 +24318,9 @@
           "userId": {
             "type": "string"
           },
+          "slug": {
+            "type": "string"
+          },
           "displayName": {
             "type": "string"
           },
@@ -24268,7 +24340,7 @@
             }
           },
           "bioMd": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "specialisms": {
@@ -24294,6 +24366,7 @@
         "required": [
           "id",
           "userId",
+          "slug",
           "displayName",
           "title",
           "credentials",
@@ -24318,18 +24391,18 @@
             "type": "string"
           },
           "opensAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "closesAt": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "closed": {
             "type": "boolean"
           },
           "label": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           }
         },
@@ -24384,15 +24457,15 @@
             "type": "string"
           },
           "email": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "whatsappDisplay": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "mapUrl": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "socialLinks": {
@@ -24453,11 +24526,11 @@
             "type": "string"
           },
           "description": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "category": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "mimeType": {
@@ -24521,7 +24594,7 @@
             "type": "string"
           },
           "displayName": {
-            "type": "object",
+            "type": "string",
             "nullable": true
           },
           "phone": {

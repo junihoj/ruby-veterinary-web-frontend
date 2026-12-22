@@ -13,6 +13,8 @@ export interface UpstreamRequestOptions {
   clientIp?: string | null;
   userAgent?: string | null;
   requestId?: string;
+  /** Forwarded for endpoints that support idempotent retries. */
+  idempotencyKey?: string;
   timeoutMs?: number;
 }
 
@@ -46,6 +48,9 @@ export async function upstreamRequest<T>(
   headers.set("X-Request-Id", requestId);
   if (options.userAgent) headers.set("User-Agent", options.userAgent);
   if (options.clientIp) headers.set("X-Forwarded-For", options.clientIp);
+  if (options.idempotencyKey) {
+    headers.set("Idempotency-Key", options.idempotencyKey);
+  }
   if (options.accessToken) {
     headers.set("Authorization", `Bearer ${options.accessToken}`);
   }

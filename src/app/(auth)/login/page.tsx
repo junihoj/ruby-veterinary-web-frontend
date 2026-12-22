@@ -1,31 +1,31 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Suspense } from "react";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components";
+import { LoginForm } from "@/features/auth";
+import { getClinicShellData } from "@/features/clinic-content/server";
+import { Skeleton } from "@/shared/components";
 
 export const metadata: Metadata = {
   title: "Sign in",
 };
 
-/** Phase 0 auth route scaffold; Phase 1 adds the credentialed sign-in form. */
-export default function LoginPage() {
+function FormFallback() {
   return (
-    <Card>
-      <CardHeader className="space-y-1">
-        <CardTitle className="text-2xl">Sign in to your account</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4 text-sm text-text-secondary">
-        <p>
-          The sign-in form is being connected in the next phase. If you need
-          help with an appointment or your pet, call the clinic.
-        </p>
-        <Link
-          href="/"
-          className="inline-flex font-semibold text-brand underline-offset-4 hover:underline"
-        >
-          Back to home
-        </Link>
-      </CardContent>
-    </Card>
+    <div className="space-y-4 rounded-xl border border-border-primary bg-bg-elevated p-8">
+      <Skeleton className="h-8 w-48" />
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-11 w-full" />
+      <Skeleton className="h-11 w-full" />
+      <Skeleton className="h-12 w-full" />
+    </div>
+  );
+}
+
+export default async function LoginPage() {
+  const clinic = await getClinicShellData();
+  return (
+    <Suspense fallback={<FormFallback />}>
+      <LoginForm phone={clinic.phone} phoneHref={clinic.phoneHref} />
+    </Suspense>
   );
 }

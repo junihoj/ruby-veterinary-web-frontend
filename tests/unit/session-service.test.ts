@@ -287,6 +287,22 @@ describe("SessionService", () => {
     expect(created.session.permissions).toEqual(["inbox:read"]);
     expect(created.session.roles).toEqual(["nurse"]);
   });
+
+  it("marks an existing session email as verified without changing tokens or TTL", async () => {
+    const { service, store } = createHarness();
+    const created = await service.createSession(
+      { tokens: makeTokenPair("verify"), user: { ...USER, emailVerified: false } },
+      CONTEXT,
+    );
+    expect(created.session.emailVerified).toBe(false);
+    await service.markEmailVerified(created.sessionId);
+    const stored = await store.get(created.sessionId);
+    const updated = await service.getSession(created.sessionId, CONTEXT);
+    expect(stored?.emailVerified).toBe(true);
+    expect(updated?.emailVerified).toBe(true);
+    expect(updated?.accessToken).toBe(created.session.accessToken);
+    expect(updated?.refreshToken).toBe(created.session.refreshToken);
+  });
 });
 
 export type { SessionRecord };

@@ -8,6 +8,7 @@ import { getClinicOpenStatus } from "@/shared/lib/clinic-hours";
 import {
   buildLoginHref,
   buildStaffLoginHref,
+  resolvePostLoginPath,
   sanitizeReturnTo,
 } from "@/shared/lib/safe-redirect";
 
@@ -38,6 +39,17 @@ describe("sanitizeReturnTo", () => {
     expect(buildStaffLoginHref("//evil.example")).toBe(
       "/staff/login?returnTo=%2Fstaff",
     );
+  });
+
+  it("resolves post-login destinations for the account kind", () => {
+    expect(resolvePostLoginPath("client", "/orders")).toBe("/orders");
+    expect(resolvePostLoginPath("client", "/staff")).toBe("/account");
+    expect(resolvePostLoginPath("client", "https://evil.example")).toBe(
+      "/account",
+    );
+    expect(resolvePostLoginPath("staff", "/staff/alerts")).toBe("/staff/alerts");
+    expect(resolvePostLoginPath("staff", "/account")).toBe("/staff");
+    expect(resolvePostLoginPath("staff", null)).toBe("/staff");
   });
 });
 

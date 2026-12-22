@@ -41,7 +41,7 @@ export function ChatMount() {
           setLoaded(true);
           setOpen(true);
         }}
-        aria-label="Open clinic chat"
+        aria-label="Ask the clinic - open clinic chat"
         aria-expanded={open}
         aria-controls="rv-chat-panel"
         tabIndex={open ? -1 : 0}

@@ -4,23 +4,22 @@ import { MapPin, Phone } from "lucide-react";
 
 import { ClinicHoursChip, EmergencyCallBar } from "@/shared/components";
 import {
-  CLINIC_TIMEZONE,
-  DEFAULT_CLINIC_HOURS,
-  getClinicDetails,
-} from "@/shared/config/clinic";
-import { getClinicOpenStatus } from "@/shared/lib/clinic-hours";
+  getFallbackClinicShellData,
+  type ClinicShellData,
+} from "@/shared/config/clinic-shell";
 
 /**
  * Minimal auth shell: static emergency header, open-now status and location are
  * visible within the first screen, with no owner navigation or chat widget.
  */
-export function AuthShell({ children }: { children: ReactNode }) {
-  const clinic = getClinicDetails();
-  const status = getClinicOpenStatus(
-    new Date(),
-    DEFAULT_CLINIC_HOURS,
-    CLINIC_TIMEZONE,
-  );
+export function AuthShell({
+  children,
+  clinic = getFallbackClinicShellData(),
+}: {
+  children: ReactNode;
+  clinic?: ClinicShellData;
+}) {
+  const status = clinic.hoursStatus;
 
   return (
     <div className="flex min-h-dvh flex-col bg-bg-warm pb-24 md:pb-0">
@@ -48,7 +47,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
         <div className="container-clinic flex flex-wrap items-center gap-x-5 gap-y-1.5 py-2 text-sm text-text-secondary">
           <ClinicHoursChip status={status} />
           <span className="inline-flex items-center gap-1.5">
-            <MapPin aria-hidden="true" className="size-4 text-text-tertiary" />
+            <MapPin aria-hidden="true" className="size-4 text-text-secondary" />
             {clinic.address}
           </span>
           <a

@@ -134,6 +134,17 @@ export class AppError extends Error {
   }
 }
 
+/** True when an error is a mapped 404 from the API/BFF. */
+export function isNotFoundError(error: unknown): error is AppError {
+  return error instanceof AppError && error.status === 404;
+}
+
+/** True when an error represents an upstream outage or retryable failure. */
+export function isDegradedError(error: unknown): boolean {
+  if (!(error instanceof AppError)) return false;
+  return error.status >= 500 || error.code === ERROR_CODES.UPSTREAM_UNAVAILABLE;
+}
+
 export interface ErrorEnvelope {
   error: {
     code: string;

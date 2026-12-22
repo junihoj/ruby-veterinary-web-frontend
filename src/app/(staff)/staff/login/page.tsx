@@ -1,37 +1,38 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Suspense } from "react";
 
 import { AuthShell } from "@/app/_components/auth-shell";
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components";
+import { StaffLoginForm } from "@/features/auth";
+import { getClinicShellData } from "@/features/clinic-content/server";
+import { Skeleton } from "@/shared/components";
 
 export const metadata: Metadata = {
   title: "Staff sign in",
 };
 
+function FormFallback() {
+  return (
+    <div className="space-y-4 rounded-xl border border-border-primary bg-bg-elevated p-8">
+      <Skeleton className="h-8 w-48" />
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-11 w-full" />
+      <Skeleton className="h-11 w-full" />
+      <Skeleton className="h-12 w-full" />
+    </div>
+  );
+}
+
 /**
  * Staff login sits outside the protected staff layout so the guard never wraps
- * the form itself. Phase 5 adds the credentialed form.
+ * the form itself.
  */
-export default function StaffLoginPage() {
+export default async function StaffLoginPage() {
+  const clinic = await getClinicShellData();
   return (
-    <AuthShell>
-      <Card>
-        <CardHeader className="space-y-1">
-          <CardTitle className="text-2xl">Staff sign in</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4 text-sm text-text-secondary">
-          <p>
-            The staff sign-in form is being connected in the staff operations
-            phase.
-          </p>
-          <Link
-            href="/"
-            className="inline-flex font-semibold text-brand underline-offset-4 hover:underline"
-          >
-            Back to clinic site
-          </Link>
-        </CardContent>
-      </Card>
+    <AuthShell clinic={clinic}>
+      <Suspense fallback={<FormFallback />}>
+        <StaffLoginForm phone={clinic.phone} phoneHref={clinic.phoneHref} />
+      </Suspense>
     </AuthShell>
   );
 }

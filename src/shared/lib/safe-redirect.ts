@@ -31,6 +31,19 @@ export function buildLoginHref(
   return `/login?returnTo=${encodeURIComponent(safe)}`;
 }
 
+/** Resolve the post-login destination for the authenticated account kind. */
+export function resolvePostLoginPath(
+  kind: "client" | "staff",
+  returnTo: string | null | undefined,
+): string {
+  const fallback = kind === "staff" ? "/staff" : "/account";
+  const safe = sanitizeReturnTo(returnTo, fallback);
+  if (kind === "staff") {
+    return safe === "/staff" || safe.startsWith("/staff/") ? safe : fallback;
+  }
+  return safe === "/staff" || safe.startsWith("/staff/") ? fallback : safe;
+}
+
 /** Build the staff login path with a validated same-origin return target. */
 export function buildStaffLoginHref(
   returnTo: string | null | undefined,

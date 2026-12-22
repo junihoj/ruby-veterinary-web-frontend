@@ -431,6 +431,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/staff/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Single published staff profile by slug */
+        get: operations["getStaffProfile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/documents": {
         parameters: {
             query?: never;
@@ -3198,7 +3215,7 @@ export interface components {
         AuthUserResponse: {
             id: string;
             email: string;
-            displayName: Record<string, never> | null;
+            displayName: string | null;
             /** @enum {string} */
             kind: "client" | "staff";
             roles: string[];
@@ -3234,29 +3251,29 @@ export interface components {
         };
         ClinicStandardHoursResponse: {
             weekday: number;
-            opensAt: Record<string, never> | null;
-            closesAt: Record<string, never> | null;
+            opensAt: string | null;
+            closesAt: string | null;
             closed: boolean;
         };
         ClinicHolidayHoursResponse: {
             date: string;
-            opensAt: Record<string, never> | null;
-            closesAt: Record<string, never> | null;
+            opensAt: string | null;
+            closesAt: string | null;
             closed: boolean;
         };
         ClinicHourExceptionResponse: {
             id: string;
             startsOn: string;
             endsOn: string;
-            opensAt: Record<string, never> | null;
-            closesAt: Record<string, never> | null;
+            opensAt: string | null;
+            closesAt: string | null;
             closed: boolean;
-            label: Record<string, never> | null;
+            label: string | null;
         };
         EffectiveClinicHoursResponse: {
             date: string;
-            opensAt: Record<string, never> | null;
-            closesAt: Record<string, never> | null;
+            opensAt: string | null;
+            closesAt: string | null;
             closed: boolean;
             /** @enum {string} */
             source: "standard" | "exception";
@@ -3265,7 +3282,7 @@ export interface components {
             id: string;
             startsOn: string;
             endsOn: string;
-            label: Record<string, never> | null;
+            label: string | null;
         };
         ClinicHoursResponse: {
             timezone: string;
@@ -3278,10 +3295,10 @@ export interface components {
         };
         ClinicAddressResponse: {
             line1: string;
-            line2: Record<string, never> | null;
+            line2: string | null;
             city: string;
-            region: Record<string, never> | null;
-            postalCode: Record<string, never> | null;
+            region: string | null;
+            postalCode: string | null;
             country: string;
         };
         SocialLinksResponse: {
@@ -3295,9 +3312,9 @@ export interface components {
             address: components["schemas"]["ClinicAddressResponse"];
             mainPhone: string;
             emergencyPhone: string;
-            email: Record<string, never> | null;
-            whatsappDisplay: Record<string, never> | null;
-            mapUrl: Record<string, never> | null;
+            email: string | null;
+            whatsappDisplay: string | null;
+            mapUrl: string | null;
             socialLinks?: components["schemas"]["SocialLinksResponse"];
         };
         MediaImageRenditionResponse: {
@@ -3308,9 +3325,9 @@ export interface components {
         };
         MediaImageResponse: {
             url: string;
-            widthPx: Record<string, never> | null;
-            heightPx: Record<string, never> | null;
-            altText: Record<string, never> | null;
+            widthPx: number | null;
+            heightPx: number | null;
+            altText: string | null;
             decorative: boolean;
             renditions: components["schemas"]["MediaImageRenditionResponse"][];
         };
@@ -3319,8 +3336,8 @@ export interface components {
             name: string;
             slug: string;
             summary: string;
-            baselinePrice: Record<string, never> | null;
-            currency: Record<string, never> | null;
+            baselinePrice: string | null;
+            currency: string | null;
             category: string;
             featured: boolean;
             image?: components["schemas"]["MediaImageResponse"];
@@ -3330,22 +3347,23 @@ export interface components {
             name: string;
             slug: string;
             summary: string;
-            baselinePrice: Record<string, never> | null;
-            currency: Record<string, never> | null;
+            baselinePrice: string | null;
+            currency: string | null;
             category: string;
             featured: boolean;
             image?: components["schemas"]["MediaImageResponse"];
-            descriptionMd: Record<string, never> | null;
+            descriptionMd: string | null;
             requiresAppointment: boolean;
         };
         StaffProfileResponse: {
             id: string;
+            slug: string;
             displayName: string;
             title: string;
             credentials: string[];
             accreditations: string[];
-            bioMd: Record<string, never> | null;
-            photoUrl: Record<string, never> | null;
+            bioMd: string | null;
+            photoUrl: string | null;
             photo?: components["schemas"]["MediaImageResponse"];
             specialisms: string[];
         };
@@ -3353,8 +3371,8 @@ export interface components {
             id: string;
             title: string;
             slug: string;
-            description: Record<string, never> | null;
-            category: Record<string, never> | null;
+            description: string | null;
+            category: string | null;
             mimeType: string;
             byteSize: number;
             updatedAt: string;
@@ -3371,9 +3389,9 @@ export interface components {
         ProductMediaResponse: {
             id: string;
             url: string;
-            widthPx: Record<string, never> | null;
-            heightPx: Record<string, never> | null;
-            altText: Record<string, never> | null;
+            widthPx: number | null;
+            heightPx: number | null;
+            altText: string | null;
             decorative?: boolean;
             status?: string;
             sortOrder: number;
@@ -3392,7 +3410,7 @@ export interface components {
             featured: boolean;
             purchasable: boolean;
             fromPrice: Record<string, never> | null;
-            currency: Record<string, never> | null;
+            currency: string | null;
             externalUrl: Record<string, never> | null;
             buttonText: Record<string, never> | null;
             category: components["schemas"]["ProductCategoryRefResponse"];
@@ -3454,7 +3472,7 @@ export interface components {
         ProductSlotResponse: {
             id: string;
             name: string;
-            description: Record<string, never> | null;
+            description: string | null;
             position: number;
             minSelect: number;
             maxSelect: number;
@@ -3473,12 +3491,12 @@ export interface components {
             featured: boolean;
             purchasable: boolean;
             fromPrice: Record<string, never> | null;
-            currency: Record<string, never> | null;
+            currency: string | null;
             externalUrl: Record<string, never> | null;
             buttonText: Record<string, never> | null;
             category: components["schemas"]["ProductCategoryRefResponse"];
             primaryImage?: components["schemas"]["ProductMediaResponse"] | null;
-            descriptionMd: Record<string, never> | null;
+            descriptionMd: string | null;
             requiresPetClaim: boolean;
             pricingMode: Record<string, never> | null;
             published: boolean;
@@ -3788,7 +3806,7 @@ export interface components {
             published: boolean;
             category: components["schemas"]["ProductCategoryRefResponse"];
             fromPrice: Record<string, never> | null;
-            currency: Record<string, never> | null;
+            currency: string | null;
             variantCount: number;
             primaryImage?: components["schemas"]["ProductMediaResponse"] | null;
             blockerCount: number;
@@ -3829,12 +3847,12 @@ export interface components {
             featured: boolean;
             purchasable: boolean;
             fromPrice: Record<string, never> | null;
-            currency: Record<string, never> | null;
+            currency: string | null;
             externalUrl: Record<string, never> | null;
             buttonText: Record<string, never> | null;
             category: components["schemas"]["ProductCategoryRefResponse"];
             primaryImage?: components["schemas"]["ProductMediaResponse"] | null;
-            descriptionMd: Record<string, never> | null;
+            descriptionMd: string | null;
             requiresPetClaim: boolean;
             pricingMode: Record<string, never> | null;
             published: boolean;
@@ -3845,7 +3863,7 @@ export interface components {
             members: components["schemas"]["ProductMemberResponse"][];
             slots: components["schemas"]["ProductSlotResponse"][];
             catalogStatus: string;
-            publishedAt: Record<string, never> | null;
+            publishedAt: string | null;
             archivedAt: Record<string, never> | null;
             reviewRequestedAt: Record<string, never> | null;
             downloadFiles: components["schemas"]["AdminDownloadFileResponse"][];
@@ -3884,7 +3902,7 @@ export interface components {
             sortOrder: number;
             productCount: number;
             children: components["schemas"]["ProductCategoryTreeNodeResponse"][];
-            description: Record<string, never> | null;
+            description: string | null;
             parentId: Record<string, never> | null;
         };
         CatalogFacetResponse: {
@@ -4198,7 +4216,7 @@ export interface components {
         AiFindingResponse: {
             id: string;
             rule: string;
-            excerpt: Record<string, never> | null;
+            excerpt: string | null;
             severity: string;
         };
         AiDocumentSummaryResponse: {
@@ -4242,31 +4260,31 @@ export interface components {
             id: string;
             slug: string;
             title: string;
-            excerpt: Record<string, never> | null;
-            coverObjectKey: Record<string, never> | null;
-            coverUrl: Record<string, never> | null;
+            excerpt: string | null;
+            coverObjectKey: string | null;
+            coverUrl: string | null;
             status: string;
             category?: components["schemas"]["ArticleCategoryRefResponse"];
             tags: components["schemas"]["ArticleTagRefResponse"][];
             author?: components["schemas"]["ArticleAuthorResponse"];
-            publishedAt: Record<string, never> | null;
+            publishedAt: string | null;
             createdAt: string;
             updatedAt: string;
         };
         ArticleSeoResponse: {
-            metaTitle: Record<string, never> | null;
-            metaDescription: Record<string, never> | null;
-            canonicalPath: Record<string, never> | null;
+            metaTitle: string | null;
+            metaDescription: string | null;
+            canonicalPath: string | null;
             noIndex: boolean;
         };
         ArticleImageResponse: {
             id: string;
             role: string;
-            url: Record<string, never> | null;
-            widthPx: Record<string, never> | null;
-            heightPx: Record<string, never> | null;
-            altText: Record<string, never> | null;
-            caption: Record<string, never> | null;
+            url: string | null;
+            widthPx: number | null;
+            heightPx: number | null;
+            altText: string | null;
+            caption: string | null;
             decorative: boolean;
             status: string;
             sortOrder: number;
@@ -4276,14 +4294,14 @@ export interface components {
             id: string;
             slug: string;
             title: string;
-            excerpt: Record<string, never> | null;
-            coverObjectKey: Record<string, never> | null;
-            coverUrl: Record<string, never> | null;
+            excerpt: string | null;
+            coverObjectKey: string | null;
+            coverUrl: string | null;
             status: string;
             category?: components["schemas"]["ArticleCategoryRefResponse"];
             tags: components["schemas"]["ArticleTagRefResponse"][];
             author?: components["schemas"]["ArticleAuthorResponse"];
-            publishedAt: Record<string, never> | null;
+            publishedAt: string | null;
             createdAt: string;
             updatedAt: string;
             bodyMd: string;
@@ -4306,7 +4324,7 @@ export interface components {
         };
         PaginationMetaResponse: {
             limit?: number;
-            cursor?: Record<string, never> | null;
+            cursor?: string | null;
             hasMore?: boolean;
             total?: number;
         };
@@ -4328,7 +4346,7 @@ export interface components {
             id: string;
             name: string;
             slug: string;
-            description: Record<string, never> | null;
+            description: string | null;
             sortOrder: number;
         };
         TagResponse: {
@@ -4520,9 +4538,9 @@ export interface components {
             name: string;
             slug: string;
             summary: string;
-            descriptionMd: Record<string, never> | null;
-            baselinePrice: Record<string, never> | null;
-            currency: Record<string, never> | null;
+            descriptionMd: string | null;
+            baselinePrice: string | null;
+            currency: string | null;
             category: string;
             featured: boolean;
             requiresAppointment: boolean;
@@ -4534,11 +4552,12 @@ export interface components {
         AdminStaffProfileResponse: {
             id: string;
             userId: string;
+            slug: string;
             displayName: string;
             title: string;
             credentials: string[];
             accreditations: string[];
-            bioMd: Record<string, never> | null;
+            bioMd: string | null;
             specialisms: string[];
             published: boolean;
             sortOrder: number;
@@ -4549,10 +4568,10 @@ export interface components {
             id: string;
             startsOn: string;
             endsOn: string;
-            opensAt: Record<string, never> | null;
-            closesAt: Record<string, never> | null;
+            opensAt: string | null;
+            closesAt: string | null;
             closed: boolean;
-            label: Record<string, never> | null;
+            label: string | null;
         };
         AdminClinicHoursResponse: {
             timezone: string;
@@ -4564,9 +4583,9 @@ export interface components {
             address: components["schemas"]["ClinicAddressResponse"];
             mainPhone: string;
             emergencyPhone: string;
-            email: Record<string, never> | null;
-            whatsappDisplay: Record<string, never> | null;
-            mapUrl: Record<string, never> | null;
+            email: string | null;
+            whatsappDisplay: string | null;
+            mapUrl: string | null;
             socialLinks?: components["schemas"]["SocialLinksResponse"];
             timezone: string;
         };
@@ -4581,8 +4600,8 @@ export interface components {
             id: string;
             title: string;
             slug: string;
-            description: Record<string, never> | null;
-            category: Record<string, never> | null;
+            description: string | null;
+            category: string | null;
             mimeType: string;
             byteSize: number;
             published: boolean;
@@ -4597,7 +4616,7 @@ export interface components {
         StaffAccountResponse: {
             id: string;
             email: string;
-            displayName: Record<string, never> | null;
+            displayName: string | null;
             phone: Record<string, never> | null;
             status: string;
             roles: string[];
@@ -5732,6 +5751,49 @@ export interface operations {
                         data: components["schemas"]["StaffProfileResponse"][];
                         meta: components["schemas"]["ResponseMetaResponse"];
                     };
+                };
+            };
+            /** @description Unhandled server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelopeResponse"];
+                };
+            };
+        };
+    };
+    getStaffProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Staff profile */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: components["schemas"]["StaffProfileResponse"];
+                        meta: components["schemas"]["ResponseMetaResponse"];
+                    };
+                };
+            };
+            /** @description RESOURCE_NOT_FOUND */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorEnvelopeResponse"];
                 };
             };
             /** @description Unhandled server error */
