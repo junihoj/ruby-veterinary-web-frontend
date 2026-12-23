@@ -14,6 +14,10 @@ export { Input } from "./input";
 export { Label } from "./label";
 export { Popover, PopoverAnchor, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from "./popover";
 export { Progress } from "./progress";
+export {
+  QuantityStepper,
+  type QuantityStepperProps,
+} from "./quantity-stepper";
 export { RadioGroup, RadioGroupItem } from "./radio-group";
 export { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger, SelectValue } from "./select";
 export { Separator } from "./separator";

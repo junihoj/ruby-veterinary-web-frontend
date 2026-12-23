@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { MapPin, Phone } from "lucide-react";
 
 import { ChatMount } from "@/components/chat/ChatMount";
+import { CartDrawer, CartIndicator } from "@/features/cart";
 import { EmailVerificationBanner } from "@/features/auth";
 import { NewsletterForm } from "@/features/publishing";
 import { ClinicHoursChip, EmergencyCallBar } from "@/shared/components";
@@ -80,6 +81,7 @@ export function OwnerShell({
           </nav>
 
           <div className="order-2 flex items-center gap-2 md:order-3">
+            <CartIndicator />
             <OwnerAccountMenu />
           </div>
         </div>
@@ -147,6 +149,7 @@ export function OwnerShell({
         </div>
       </footer>
 
+      <CartDrawer phone={clinic.phone} phoneHref={clinic.phoneHref} />
       <ChatMount />
     </div>
   );

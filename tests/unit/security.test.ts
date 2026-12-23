@@ -27,6 +27,18 @@ describe("buildCsp", () => {
     expect(csp).toContain("wss://api.clinic.example.test");
     expect(csp).toContain("https://storage.clinic.example.test");
     expect(csp).toContain("https://cdn.clinic.example.test");
+    expect(csp).toMatch(
+      /img-src[^;]*https:\/\/storage\.clinic\.example\.test/,
+    );
+    expect(csp).toMatch(
+      /img-src[^;]*https:\/\/cdn\.clinic\.example\.test/,
+    );
+    expect(csp).toMatch(
+      /connect-src[^;]*https:\/\/storage\.clinic\.example\.test/,
+    );
+    expect(csp).toMatch(
+      /connect-src[^;]*https:\/\/cdn\.clinic\.example\.test/,
+    );
     expect(csp).toContain("object-src 'none'");
     expect(csp).toContain("frame-ancestors 'none'");
     expect(csp).toContain("upgrade-insecure-requests");

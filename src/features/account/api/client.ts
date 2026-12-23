@@ -2,7 +2,10 @@
 
 import { apiFetch } from "@/shared/api/client";
 
-import type { SubscriptionUpdateInput } from "./schemas";
+import type {
+  CreateSubscriptionInput,
+  SubscriptionUpdateInput,
+} from "./schemas";
 import type {
   AccountDeletionRequested,
   DataExportQueued,
@@ -20,6 +23,15 @@ export function updateSubscription(
       json: input,
     },
   );
+}
+
+export function createSubscription(
+  input: CreateSubscriptionInput,
+): Promise<Subscription> {
+  return apiFetch<Subscription>("/api/account/subscriptions", {
+    method: "POST",
+    json: input,
+  });
 }
 
 export function requestDataExport(): Promise<DataExportQueued> {

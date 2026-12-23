@@ -1,7 +1,7 @@
 import { http, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 
-import { apiFetch } from "@/shared/api/client";
+import { apiFetch, apiFetchEnvelope } from "@/shared/api/client";
 
 import { server } from "../msw/server";
 
@@ -18,6 +18,30 @@ describe("apiFetch", () => {
     await expect(
       apiFetch<{ hello: string }>("http://localhost:3001/api/demo"),
     ).resolves.toEqual({ hello: "world" });
+  });
+
+  it("keeps envelope meta (e.g. pagination) via apiFetchEnvelope", async () => {
+    server.use(
+      http.get("http://localhost:3001/api/orders", () =>
+        HttpResponse.json({
+          data: [{ id: "ord_1" }],
+          meta: {
+            requestId: "req-meta",
+            pagination: { limit: 20, cursor: "ord_1", hasMore: true },
+          },
+        }),
+      ),
+    );
+    const result = await apiFetchEnvelope<
+      Array<{ id: string }>,
+      { pagination?: { cursor: string | null; hasMore: boolean } }
+    >("http://localhost:3001/api/orders");
+    expect(result.data).toEqual([{ id: "ord_1" }]);
+    expect(result.meta?.pagination).toEqual({
+      limit: 20,
+      cursor: "ord_1",
+      hasMore: true,
+    });
   });
 
   it("returns undefined for 204 responses", async () => {

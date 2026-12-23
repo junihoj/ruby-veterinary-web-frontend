@@ -20,6 +20,11 @@ export interface ApiEnvelope<T> {
   };
 }
 
+export interface ApiEnvelopeResult<T, TMeta = ApiEnvelope<T>["meta"]> {
+  data: T;
+  meta?: TMeta;
+}
+
 function parseRetryAfter(value: string | null): number | undefined {
   if (!value) return undefined;
   const seconds = Number(value);
@@ -39,6 +44,15 @@ export async function apiFetch<T>(
   path: string,
   options: ApiFetchOptions = {},
 ): Promise<T> {
+  const envelope = await apiFetchEnvelope<T>(path, options);
+  return envelope.data;
+}
+
+/** Like `apiFetch` but keeps the BFF envelope metadata (e.g. pagination). */
+export async function apiFetchEnvelope<T, TMeta = ApiEnvelope<T>["meta"]>(
+  path: string,
+  options: ApiFetchOptions = {},
+): Promise<ApiEnvelopeResult<T, TMeta>> {
   const { json, body, headers, requestId, ...init } = options;
   const mergedHeaders = new Headers(headers);
   mergedHeaders.set("Accept", "application/json");
@@ -88,7 +102,10 @@ export async function apiFetch<T>(
         { status: response.status, requestId: responseRequestId, retryAfter },
       );
     }
-    return undefined as T;
+    return {
+      data: undefined as T,
+      meta: { requestId: responseRequestId } as TMeta,
+    };
   }
 
   const contentType = response.headers.get("content-type") ?? "";
@@ -109,10 +126,11 @@ export async function apiFetch<T>(
       retryAfter,
     });
     // Protected BFF calls return 401 when the opaque session is gone, expired
-    // or revoked. Do not trigger this for wrong-password login failures.
+    // or revoked. Guest-facing actions return UNAUTHENTICATED so callers can
+    // redirect to login without a misleading "session ended" notice.
     if (
       response.status === 401 &&
-      error.code !== "INVALID_CREDENTIALS" &&
+      error.code === "SESSION_EXPIRED" &&
       typeof window !== "undefined"
     ) {
       notifySessionExpired();
@@ -121,7 +139,7 @@ export async function apiFetch<T>(
   }
 
   if (payload !== null && typeof payload === "object" && "data" in payload) {
-    return (payload as ApiEnvelope<T>).data;
+    return payload as ApiEnvelopeResult<T, TMeta>;
   }
-  return payload as T;
+  return { data: payload as T, meta: { requestId: responseRequestId } as TMeta };
 }

@@ -3,6 +3,8 @@ import "server-only";
 export interface JsonResponseOptions {
   status?: number;
   headers?: HeadersInit;
+  /** Extra envelope meta merged alongside the request ID (e.g. pagination). */
+  meta?: Record<string, unknown>;
 }
 
 /** BFF success envelope `{ data, meta: { requestId } }` with no-store. */
@@ -16,7 +18,7 @@ export function jsonResponse<T>(
   headers.set("Cache-Control", "no-store");
   headers.set("X-Request-Id", requestId);
   return new Response(
-    JSON.stringify({ data, meta: { requestId } }),
+    JSON.stringify({ data, meta: { ...options.meta, requestId } }),
     { status: options.status ?? 200, headers },
   );
 }

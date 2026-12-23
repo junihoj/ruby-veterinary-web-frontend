@@ -14,5 +14,15 @@ export const queryKeys = {
   orders: {
     root: ["orders"] as const,
     list: ["orders", "list"] as const,
+    detail: (id: string) => ["order", id] as const,
+    downloads: (id: string) => ["order-downloads", id] as const,
+    returnLookup: (reference: string) =>
+      ["orders", "return", reference] as const,
+  },
+  cart: {
+    root: ["cart"] as const,
+  },
+  checkout: {
+    quote: ["checkout", "quote"] as const,
   },
 } as const;

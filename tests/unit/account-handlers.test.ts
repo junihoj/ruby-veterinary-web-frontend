@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   accountDeletionHandler,
   dataExportHandler,
+  petsHandler,
+  subscriptionCreateHandler,
   subscriptionUpdateHandler,
 } from "@/features/account/server";
 import { SessionCryptor } from "@/shared/api/server/session-crypto";
@@ -262,6 +264,95 @@ describe("account BFF handlers", () => {
       { params: Promise.resolve({ id: SUB_ID }) },
     );
     expect(badBody.status).toBe(422);
+    expect(called).toBe(false);
+  });
+
+  it("loads owner pets through GET /api/pets", async () => {
+    const service = setupSessionService();
+    const { cookie, tokens } = await createClientSession(service);
+    const pets = [
+      {
+        id: "pet_00000000-0000-4000-8000-000000000002",
+        name: "Biscuit",
+        species: "dog",
+        breed: "Beagle",
+        status: "active",
+      },
+    ];
+    let auth: string | null = null;
+    server.use(
+      http.get(`${API_BASE}/pets`, ({ request: req }) => {
+        auth = req.headers.get("authorization");
+        return HttpResponse.json({ data: pets, meta: { requestId: "up" } });
+      }),
+    );
+    const response = await petsHandler(
+      request("/api/pets", { method: "GET", cookie }),
+    );
+    expect(response.status).toBe(200);
+    expect(auth).toBe(`Bearer ${tokens.accessToken}`);
+    expect((await json(response)).data).toEqual(pets);
+  });
+
+  it("creates an auto-refill subscription with consent and source order", async () => {
+    const service = setupSessionService();
+    const { cookie, tokens } = await createClientSession(service);
+    let body: unknown = null;
+    let auth: string | null = null;
+    server.use(
+      http.post(`${API_BASE}/subscriptions`, async ({ request: req }) => {
+        body = await req.json();
+        auth = req.headers.get("authorization");
+        return HttpResponse.json(
+          { data: { ...SUBSCRIPTION, status: "active" }, meta: { requestId: "up" } },
+          { status: 201 },
+        );
+      }),
+    );
+    const response = await subscriptionCreateHandler(
+      request("/api/account/subscriptions", {
+        cookie,
+        body: {
+          variantId: "var_00000000-0000-4000-8000-000000000001",
+          frequency: "quarterly",
+          sourceOrderId: "ord_00000000-0000-4000-8000-000000000001",
+          consent: true,
+        },
+      }),
+    );
+    expect(response.status).toBe(201);
+    expect(auth).toBe(`Bearer ${tokens.accessToken}`);
+    expect(body).toEqual({
+      variantId: "var_00000000-0000-4000-8000-000000000001",
+      frequency: "quarterly",
+      sourceOrderId: "ord_00000000-0000-4000-8000-000000000001",
+      consent: true,
+    });
+  });
+
+  it("rejects subscription creation without explicit consent", async () => {
+    const service = setupSessionService();
+    const { cookie } = await createClientSession(service);
+    let called = false;
+    server.use(
+      http.post(`${API_BASE}/subscriptions`, () => {
+        called = true;
+        return HttpResponse.json({ data: SUBSCRIPTION });
+      }),
+    );
+    const response = await subscriptionCreateHandler(
+      request("/api/account/subscriptions", {
+        cookie,
+        body: {
+          variantId: "var_1",
+          frequency: "monthly",
+          sourceOrderId: "ord_1",
+          consent: false,
+        },
+      }),
+    );
+    expect(response.status).toBe(422);
+    expect((await json(response)).error?.code).toBe("VALIDATION_FAILED");
     expect(called).toBe(false);
   });
 

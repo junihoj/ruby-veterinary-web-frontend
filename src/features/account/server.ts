@@ -3,6 +3,8 @@ import "server-only";
 export {
   accountDeletionHandler,
   dataExportHandler,
+  petsHandler,
+  subscriptionCreateHandler,
   subscriptionUpdateHandler,
 } from "./api/server/handler";
 export {

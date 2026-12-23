@@ -18,6 +18,17 @@ export interface UpstreamRequestOptions {
   timeoutMs?: number;
 }
 
+export interface UpstreamEnvelope<T, TMeta = Record<string, unknown>> {
+  data: T;
+  meta?: TMeta;
+}
+
+export interface UpstreamPaginationMeta {
+  limit: number;
+  cursor: string | null;
+  hasMore: boolean;
+}
+
 function parseRetryAfter(value: string | null): number | undefined {
   if (!value) return undefined;
   const seconds = Number(value);
@@ -37,6 +48,18 @@ function parseRetryAfter(value: string | null): number | undefined {
 export async function upstreamRequest<T>(
   options: UpstreamRequestOptions,
 ): Promise<T> {
+  const result = await upstreamRequestWithMeta<T>(options);
+  return result.data;
+}
+
+/**
+ * Like `upstreamRequest` but keeps the API envelope `meta` (e.g. cursor
+ * pagination) for BFF routes that pass it through to browser callers.
+ */
+export async function upstreamRequestWithMeta<
+  T,
+  TMeta = Record<string, unknown>,
+>(options: UpstreamRequestOptions): Promise<UpstreamEnvelope<T, TMeta>> {
   const env = getServerEnv();
   const requestId = resolveRequestId(options.requestId);
   const base = env.API_INTERNAL_URL.replace(/\/+$/, "");
@@ -92,7 +115,7 @@ export async function upstreamRequest<T>(
         { status: response.status, requestId, retryAfter },
       );
     }
-    return undefined as T;
+    return { data: undefined as T };
   }
 
   const text = await response.text();
@@ -129,5 +152,9 @@ export async function upstreamRequest<T>(
     });
   }
 
-  return (payload as { data: T }).data;
+  const envelope = payload as { data: T; meta?: TMeta };
+  return {
+    data: envelope.data,
+    ...(envelope.meta !== undefined ? { meta: envelope.meta } : {}),
+  };
 }

@@ -2,7 +2,10 @@ import "server-only";
 
 import { upstreamRequest } from "@/shared/api/server/upstream";
 
-import type { SubscriptionUpdateParsed } from "../schemas";
+import type {
+  CreateSubscriptionParsed,
+  SubscriptionUpdateParsed,
+} from "../schemas";
 import type {
   AccountDeletionRequested,
   DataExportQueued,
@@ -54,6 +57,27 @@ export function updateSubscriptionUpstream(
     body: {
       status: input.status,
       ...(input.cancelReason ? { cancelReason: input.cancelReason } : {}),
+    },
+    accessToken: context.accessToken,
+    requestId: context.requestId,
+    clientIp: context.clientIp,
+    userAgent: context.userAgent,
+  });
+}
+
+export function createSubscriptionUpstream(
+  context: AccountServerContext,
+  input: CreateSubscriptionParsed,
+): Promise<Subscription> {
+  return upstreamRequest<Subscription>({
+    method: "POST",
+    path: "/subscriptions",
+    body: {
+      variantId: input.variantId,
+      frequency: input.frequency,
+      ...(input.petId ? { petId: input.petId } : {}),
+      sourceOrderId: input.sourceOrderId,
+      consent: input.consent,
     },
     accessToken: context.accessToken,
     requestId: context.requestId,

@@ -9528,6 +9528,55 @@
         "x-required-permissions": []
       }
     },
+    "/catalog-facets": {
+      "get": {
+        "operationId": "listCatalogFacets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Active facets ordered by facet type, sort order and value (public, CDN-cacheable).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "meta"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CatalogFacetResponse"
+                      }
+                    },
+                    "meta": {
+                      "$ref": "#/components/schemas/ResponseMetaResponse"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unhandled server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelopeResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Active catalog facet definitions",
+        "tags": [
+          "Catalog"
+        ],
+        "security": [],
+        "x-required-permissions": []
+      }
+    },
     "/cart": {
       "get": {
         "operationId": "getCart",

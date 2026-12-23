@@ -40,6 +40,7 @@ async function publicRoutes(): Promise<string[]> {
     "/newsletter/confirm",
     "/newsletter/unsubscribe",
     "/privacy",
+    "/store",
     "/login",
     "/register",
     "/forgot-password",
@@ -58,6 +59,14 @@ async function publicRoutes(): Promise<string[]> {
   if (categories[0]?.slug) routes.push(`/blog/category/${categories[0].slug}`);
   const tags = await listFromApi<{ slug: string }>("/tags");
   if (tags[0]?.slug) routes.push(`/blog/tag/${tags[0].slug}`);
+  const product = await firstFromApi<{ slug: string }>("/products?limit=1");
+  if (product?.slug) routes.push(`/store/${product.slug}`);
+  const productCategory = await firstFromApi<{ slug: string }>(
+    "/product-categories?hideEmpty=true",
+  );
+  if (productCategory?.slug) {
+    routes.push(`/store/category/${productCategory.slug}`);
+  }
 
   return routes;
 }

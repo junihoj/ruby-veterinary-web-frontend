@@ -11,8 +11,14 @@ import { buildClearSessionCookie } from "@/shared/api/server/session-cookie";
 import { getSessionService } from "@/shared/api/server/session-service-instance";
 import { getServerEnv } from "@/shared/config/env.server";
 
-import { subscriptionIdSchema, subscriptionUpdateSchema } from "../schemas";
 import {
+  createSubscriptionSchema,
+  subscriptionIdSchema,
+  subscriptionUpdateSchema,
+} from "../schemas";
+import {
+  createSubscriptionUpstream,
+  fetchMyPets,
   requestAccountDeletion,
   requestDataExport,
   updateSubscriptionUpstream,
@@ -72,7 +78,26 @@ export const accountDeletionHandler: BffRouteHandler = createBffHandler(
   },
 );
 
-/** PATCH /api/account/subscriptions/[id] — pause, resume or cancel. */
+/** GET /api/pets - owner pets for Rx claims, order labels and auto-refill. */
+export const petsHandler: BffRouteHandler = createBffHandler(
+  {
+    auth: "client",
+  },
+  async (ctx) => fetchMyPets(sessionContext(ctx)),
+);
+
+/** POST /api/account/subscriptions - start auto-refill from a paid order. */
+export const subscriptionCreateHandler: BffRouteHandler = createBffHandler(
+  {
+    auth: "client",
+    csrf: true,
+    schema: createSubscriptionSchema,
+    successStatus: 201,
+  },
+  async (ctx) => createSubscriptionUpstream(sessionContext(ctx), ctx.body),
+);
+
+/** PATCH /api/account/subscriptions/[id] - pause, resume or cancel. */
 export const subscriptionUpdateHandler: BffRouteHandler = createBffHandler(
   {
     auth: "client",

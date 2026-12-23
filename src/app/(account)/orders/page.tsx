@@ -9,8 +9,8 @@ import {
   requireClientPage,
 } from "@/features/auth/server";
 import { OrderHistoryList } from "@/features/orders";
-import type { OrderSummary } from "@/features/orders";
-import { getMyOrders } from "@/features/orders/server";
+import type { OrderPagination, OrderSummary } from "@/features/orders";
+import { getMyOrdersPage } from "@/features/orders/server";
 
 export const metadata: Metadata = {
   title: "Orders",
@@ -22,14 +22,17 @@ export default async function OrdersPage() {
   const clinic = await getClinicShellData();
 
   let orders: OrderSummary[];
+  let pagination: OrderPagination;
   try {
-    orders = await getMyOrders(
+    const result = await getMyOrdersPage(
       {
         accessToken: session.accessToken,
         ...requestContext,
       },
       { limit: 20 },
     );
+    orders = result.orders;
+    pagination = result.pagination;
   } catch (error) {
     if (isSessionInvalidError(error)) {
       await expireSessionAndRedirect(sessionId, "/orders");
@@ -61,12 +64,13 @@ export default async function OrdersPage() {
           Orders
         </h1>
         <p className="text-text-secondary">
-          Your recent clinic store orders. Need a receipt or help with an order?
-          Call {clinic.phone}.
+          Your recent clinic store orders. Need help with an order? Call{" "}
+          {clinic.phone}.
         </p>
       </div>
       <OrderHistoryList
         orders={orders}
+        pagination={pagination}
         phone={clinic.phone}
         phoneHref={clinic.phoneHref}
       />
