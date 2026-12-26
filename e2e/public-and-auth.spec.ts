@@ -75,6 +75,9 @@ test.describe("emergency clarity", () => {
   test("every public/auth route shows phone, hours and location within 3 seconds", async ({
     page,
   }) => {
+    // Cold Next dev compiles each route on first visit; the 3-second assertions
+    // below still enforce the emergency shell on every route once parsed.
+    test.setTimeout(180_000);
     const routes = await publicRoutes();
     for (const route of routes) {
       await page.goto(route, { waitUntil: "domcontentloaded" });
@@ -106,7 +109,7 @@ test.describe("auth and public forms", () => {
   async function signIn(page: Page, targetEmail = email) {
     await page.goto("/login");
     await page.getByLabel("Email address").fill(targetEmail);
-    await page.getByLabel("Password").fill(password);
+    await page.getByLabel("Password", { exact: true }).fill(password);
     await page.getByRole("button", { name: "Sign in" }).click();
   }
 
@@ -115,7 +118,9 @@ test.describe("auth and public forms", () => {
     await page.getByLabel("Full name (required)").fill("E2E Owner");
     await page.getByLabel("Email address (required)").fill(email);
     await page.getByLabel("Phone (optional)").fill("+2348012345678");
-    await page.getByLabel("Password (required)").fill(password);
+    await page
+      .getByLabel("Password (required)", { exact: true })
+      .fill(password);
     await page.getByLabel("Confirm password (required)").fill(password);
     await page.getByRole("checkbox").check();
     await page.getByRole("button", { name: "Create account" }).click();
@@ -149,7 +154,7 @@ test.describe("auth and public forms", () => {
   test("validates safe and unsafe returnTo targets", async ({ page }) => {
     await page.goto("/login?returnTo=%2Faccount");
     await page.getByLabel("Email address").fill(email);
-    await page.getByLabel("Password").fill(password);
+    await page.getByLabel("Password", { exact: true }).fill(password);
     await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page).toHaveURL(/\/account$/);
 
@@ -160,7 +165,7 @@ test.describe("auth and public forms", () => {
       "/login?returnTo=https%3A%2F%2Fevil.example%2Fsteal-account",
     );
     await page.getByLabel("Email address").fill(email);
-    await page.getByLabel("Password").fill(password);
+    await page.getByLabel("Password", { exact: true }).fill(password);
     await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page).toHaveURL(/\/account$/);
     expect(new URL(page.url()).origin).toBe(BASE_URL);

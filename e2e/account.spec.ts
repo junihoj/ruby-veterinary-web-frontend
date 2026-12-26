@@ -28,7 +28,7 @@ async function registerClient(
 async function signIn(page: Page, email: string, password: string) {
   await page.goto("/login");
   await page.getByLabel("Email address").fill(email);
-  await page.getByLabel("Password").fill(password);
+  await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
 }
 
@@ -97,21 +97,32 @@ test.describe("account area", () => {
     ).toBeVisible();
     await expectNoSeriousAxe(page, "/account/security");
 
-    await page.getByRole("button", { name: "Request data export" }).click();
+    const security = page.locator("#main-content");
+    await security.getByRole("button", { name: "Request data export" }).click();
     await expect(page.getByText(/Export requested\./)).toBeVisible();
-    await page
+    await security
       .getByRole("button", { name: "Resend verification email" })
       .click();
     await expect(page.getByText(/Verification email requested\./)).toBeVisible();
-    await page
+    await security
       .getByRole("button", { name: "Send password reset email" })
       .click();
     await expect(page.getByText(/email is on its way/)).toBeVisible();
 
-    // Simulate a session that disappeared in another tab/device: the next
-    // protected call 401s and the client redirects to login with returnTo.
+    // Simulate a stale/revoked session (cookie still present, server record
+    // gone): the next protected call 401s with SESSION_EXPIRED and the client
+    // redirects to login with returnTo.
     await page.context().clearCookies();
-    await page.getByRole("button", { name: "Request data export" }).click();
+    await page.context().addCookies([
+      {
+        name: "rv_session",
+        value: "stale-session-id",
+        url: BASE_URL,
+        httpOnly: true,
+        sameSite: "Lax",
+      },
+    ]);
+    await security.getByRole("button", { name: "Request data export" }).click();
     await expect(page).toHaveURL(
       /\/login\?returnTo=%2Faccount%2Fsecurity&reason=session-expired$/,
     );
@@ -119,7 +130,7 @@ test.describe("account area", () => {
       page.getByText(/Your session ended\. Sign in again to continue/),
     ).toBeVisible();
     await page.getByLabel("Email address").fill(email);
-    await page.getByLabel("Password").fill(password);
+    await page.getByLabel("Password", { exact: true }).fill(password);
     await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page).toHaveURL(/\/account\/security$/);
     await expect(

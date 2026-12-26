@@ -80,7 +80,7 @@ export default async function TeamPage() {
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <Button asChild variant="primary">
-              <Link href="/contact#appointment-request">
+              <Link href="/appointments">
                 <CalendarClock aria-hidden="true" />
                 Book appointment
               </Link>

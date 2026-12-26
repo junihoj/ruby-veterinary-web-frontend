@@ -16,6 +16,7 @@ import { OwnerAccountMenu } from "./owner-account-menu";
 
 const NAV_LINKS = [
   { href: "/services", label: "Services" },
+  { href: "/appointments", label: "Appointments" },
   { href: "/store", label: "Store" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },

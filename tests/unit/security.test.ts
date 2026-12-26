@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   buildCsp,
   getCspOrigins,
+  getStorageOrigins,
+  isAllowedStorageUrl,
   isDynamicAuthenticatedPath,
 } from "@/shared/config/security";
 
@@ -96,6 +98,7 @@ describe("isDynamicAuthenticatedPath", () => {
     "/cart",
     "/checkout",
     "/checkout/return",
+    "/intake/status",
     "/orders",
     "/orders/abc",
     "/staff",
@@ -115,7 +118,44 @@ describe("isDynamicAuthenticatedPath", () => {
     "/staff/login",
     "/staff/login/help",
     "/store",
+    "/appointments",
+    "/intake",
   ])("leaves public %s on the static tier", (path) => {
     expect(isDynamicAuthenticatedPath(path)).toBe(false);
+  });
+});
+
+describe("storage upload URL allowlist", () => {
+  it("derives storage origins from the same env as CSP", () => {
+    expect(
+      getStorageOrigins({
+        STORAGE_PUBLIC_ORIGIN: "https://storage.example.test/path",
+      }),
+    ).toEqual(["https://storage.example.test"]);
+    expect(getStorageOrigins({})).toEqual([]);
+  });
+
+  it("allows only configured http(s) origins without credentials", () => {
+    const origins = ["https://storage.example.test"];
+    expect(
+      isAllowedStorageUrl(
+        "https://storage.example.test/bucket/uploads/history/abc?X-Amz-Signature=1",
+        origins,
+      ),
+    ).toBe(true);
+    expect(
+      isAllowedStorageUrl("https://evil.example.test/bucket/abc", origins),
+    ).toBe(false);
+    expect(
+      isAllowedStorageUrl(
+        "https://user:pass@storage.example.test/bucket/abc",
+        origins,
+      ),
+    ).toBe(false);
+    expect(isAllowedStorageUrl("javascript:alert(1)", origins)).toBe(false);
+    expect(
+      isAllowedStorageUrl("http://storage.example.test/bucket", origins),
+    ).toBe(false);
+    expect(isAllowedStorageUrl("", origins)).toBe(false);
   });
 });

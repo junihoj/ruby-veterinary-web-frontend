@@ -145,7 +145,7 @@ export default async function ServiceDetailPage({
                 </p>
               </div>
               <Button asChild variant="primary" size="lg" className="w-full">
-                <Link href="/contact#appointment-request">
+                <Link href="/appointments">
                   <CalendarClock aria-hidden="true" />
                   Book appointment
                 </Link>

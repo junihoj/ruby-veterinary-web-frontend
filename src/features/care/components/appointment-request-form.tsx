@@ -39,6 +39,7 @@ import {
   type AppointmentRequestInput,
   type AppointmentRequestResult,
 } from "../api/schemas";
+import { CareEmergencyNote } from "./care-emergency-note";
 
 export interface AppointmentRequestFormProps {
   phone: string;
@@ -72,25 +73,35 @@ function toIsoOrUndefined(value: string | undefined): string | undefined {
   return Number.isNaN(date.getTime()) ? trimmed : date.toISOString();
 }
 
-function errorMessage(error: unknown): string {
+function errorMessage(error: unknown, phone: string): string {
   if (error instanceof AppError) {
     const suffix = error.requestId ? ` (reference: ${error.requestId})` : "";
-    if (error.status === 429) {
-      return `Too many requests. Please wait a moment and try again.${suffix}`;
+    if (error.status === 429 || error.code === "RATE_LIMITED") {
+      return `Too many requests. Please wait a moment and try again, or call ${phone}.${suffix}`;
+    }
+    if (error.code === "IDEMPOTENCY_CONFLICT") {
+      return "This request changed while it was being sent. Please check your details and send it again.";
     }
     if (error.status >= 500) {
-      return `${error.message}${suffix}`;
+      return `${error.message} If you need help now, call ${phone}.${suffix}`;
     }
     return `${error.message}${suffix}`;
   }
-  return "We could not send your request. Please try again or call the clinic.";
+  return `We could not send your request. Please try again or call ${phone}.`;
+}
+
+function statusLabel(status: string): string {
+  return status.replaceAll("_", " ");
 }
 
 export function AppointmentRequestForm({
   phone,
   phoneHref,
 }: AppointmentRequestFormProps) {
-  const [idempotencyKey, setIdempotencyKey] = useState<string | null>(null);
+  const [idempotency, setIdempotency] = useState<{
+    key: string;
+    payload: string;
+  } | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<AppointmentRequestResult | null>(
     null,
@@ -123,10 +134,13 @@ export function AppointmentRequestForm({
     onSuccess: (result) => {
       setServerError(null);
       setSubmitted(result);
-      setIdempotencyKey(null);
+      setIdempotency(null);
       form.reset();
     },
     onError: (error) => {
+      if (error instanceof AppError && error.code === "IDEMPOTENCY_CONFLICT") {
+        setIdempotency(null);
+      }
       let mapped = false;
       for (const detail of getFieldErrorDetails(error)) {
         if (
@@ -142,7 +156,7 @@ export function AppointmentRequestForm({
       setServerError(
         mapped
           ? "Please check the highlighted fields."
-          : errorMessage(error),
+          : errorMessage(error, phone),
       );
     },
   });
@@ -150,8 +164,6 @@ export function AppointmentRequestForm({
   function onSubmit(values: AppointmentRequestFormValues) {
     setServerError(null);
     form.clearErrors();
-    const key = idempotencyKey ?? newIdempotencyKey();
-    if (!idempotencyKey) setIdempotencyKey(key);
     const input: AppointmentRequestInput = {
       contactName: values.contactName.trim(),
       contactPhone: values.contactPhone.trim(),
@@ -167,14 +179,19 @@ export function AppointmentRequestForm({
         : {}),
       urgency: values.urgency ?? "routine",
     };
+    const payload = JSON.stringify(input);
+    const key =
+      idempotency && idempotency.payload === payload
+        ? idempotency.key
+        : newIdempotencyKey();
+    setIdempotency({ key, payload });
     mutation.mutate({ input, key });
   }
 
   if (submitted) {
-    const result = submitted;
     return (
       <Card id="appointment-request">
-        <CardContent className="space-y-4 p-6 sm:p-8">
+        <CardContent className="space-y-5 p-6 sm:p-8">
           <div className="flex items-start gap-3">
             <CheckCircle2
               aria-hidden="true"
@@ -185,9 +202,9 @@ export function AppointmentRequestForm({
                 Request received
               </h2>
               <p className="text-sm text-text-secondary" role="status">
-                Thank you. Our team will contact you using the details you
-                provided. If your pet needs urgent help, please call the clinic
-                now.
+                Thank you. This is a request, not a confirmed booking. Our team
+                will contact you using the details you provided to agree a time.
+                If your pet needs urgent help, please call the clinic now.
               </p>
             </div>
           </div>
@@ -195,14 +212,21 @@ export function AppointmentRequestForm({
             <div>
               <dt className="text-text-secondary">Request reference</dt>
               <dd className="font-mono text-text-primary">
-                {result.appointmentRequestId}
+                {submitted.appointmentRequestId}
               </dd>
             </div>
             <div>
               <dt className="text-text-secondary">Status</dt>
-              <dd className="capitalize text-text-primary">{result.status}</dd>
+              <dd className="capitalize text-text-primary">
+                {statusLabel(submitted.status)}
+              </dd>
             </div>
           </dl>
+          <p className="text-sm text-text-secondary">
+            Appointment request status is not available to check online yet.
+            Keep this reference and call the clinic if you need an update.
+          </p>
+          <CareEmergencyNote phone={phone} phoneHref={phoneHref} />
           <div className="flex flex-wrap items-center gap-3">
             <Button asChild variant="brand-emergency">
               <a href={phoneHref}>
@@ -215,6 +239,7 @@ export function AppointmentRequestForm({
               variant="outline"
               onClick={() => {
                 setSubmitted(null);
+                setServerError(null);
                 form.reset();
               }}
             >
@@ -229,21 +254,16 @@ export function AppointmentRequestForm({
   return (
     <Card id="appointment-request">
       <CardContent className="space-y-6 p-6 sm:p-8">
-        <div className="space-y-2">
+        <div className="space-y-3">
           <h2 className="text-2xl font-semibold tracking-tight text-text-primary">
-            Request an appointment or help from the clinic
+            Request an appointment
           </h2>
           <p className="text-sm leading-relaxed text-text-secondary">
-            Tell us a little about your pet and how we can help. For
-            life-threatening emergencies, do not wait for a reply -{" "}
-            <a
-              href={phoneHref}
-              className="font-semibold text-brand underline-offset-4 hover:underline"
-            >
-              call {phone} now
-            </a>
-            .
+            Tell us a little about your pet and how we can help. This is a
+            request, not a confirmed booking - our team will contact you to
+            agree a time.
           </p>
+          <CareEmergencyNote phone={phone} phoneHref={phoneHref} />
         </div>
 
         {serverError ? (
@@ -312,11 +332,7 @@ export function AppointmentRequestForm({
                 <FormItem>
                   <FormLabel>Email (required)</FormLabel>
                   <FormControl>
-                    <Input
-                      type="email"
-                      autoComplete="email"
-                      {...field}
-                    />
+                    <Input type="email" autoComplete="email" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

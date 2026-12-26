@@ -1,3 +1,8 @@
 import "server-only";
 
-export { appointmentRequestHandler } from "./api/server/handler";
+export {
+  appointmentRequestHandler,
+  intakeStatusHandler,
+  intakeSubmissionHandler,
+  signUploadHandler,
+} from "./api/server/handler";

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { AlertCircle, Clock } from "lucide-react";
 
 import { AppointmentRequestForm } from "@/features/care";
@@ -103,6 +104,44 @@ export default async function ContactPage() {
         phone={clinic.phone}
         phoneHref={clinic.phoneHref}
       />
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <Card>
+          <CardContent className="space-y-2 p-6">
+            <h2 className="text-xl font-semibold text-text-primary">
+              New to the clinic?
+            </h2>
+            <p className="text-sm text-text-secondary">
+              Send your details and any past medical records through the
+              new-client intake before your first visit.
+            </p>
+            <Link
+              href="/intake"
+              className="inline-flex min-h-11 items-center font-semibold text-brand underline-offset-4 hover:underline"
+            >
+              Start new-client intake
+            </Link>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent className="space-y-2 p-6">
+            <h2 className="text-xl font-semibold text-text-primary">
+              Already sent an intake?
+            </h2>
+            <p className="text-sm text-text-secondary">
+              Sign in to check the status of a new-client intake you submitted
+              while signed in. Appointment requests can&apos;t be checked online
+              yet - call {clinic.phone}.
+            </p>
+            <Link
+              href="/intake/status"
+              className="inline-flex min-h-11 items-center font-semibold text-brand underline-offset-4 hover:underline"
+            >
+              Check intake status
+            </Link>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

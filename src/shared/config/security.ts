@@ -121,7 +121,38 @@ export function isDynamicAuthenticatedPath(pathname: string): boolean {
     pathname.startsWith("/checkout/") ||
     pathname === "/orders" ||
     pathname.startsWith("/orders/") ||
+    pathname === "/intake/status" ||
+    pathname.startsWith("/intake/status/") ||
     pathname === "/staff" ||
     pathname.startsWith("/staff/")
   );
+}
+
+/** Configured browser-visible object-storage origins for presigned uploads. */
+export function getStorageOrigins(
+  env: Record<string, string | undefined> = process.env,
+): string[] {
+  return getCspOrigins(env).storage;
+}
+
+/**
+ * True only for an absolute http(s) URL whose origin is in the configured
+ * storage allowlist (and which carries no embedded credentials). Used before
+ * the browser uploads to a presigned URL.
+ */
+export function isAllowedStorageUrl(
+  value: string | null | undefined,
+  allowedOrigins: readonly string[] = getStorageOrigins(),
+): boolean {
+  if (!value) return false;
+  try {
+    const parsed = new URL(value.trim());
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return false;
+    }
+    if (parsed.username || parsed.password) return false;
+    return allowedOrigins.includes(parsed.origin);
+  } catch {
+    return false;
+  }
 }

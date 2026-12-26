@@ -96,7 +96,7 @@ async function registerClient(
 
 async function signIn(page: Page, email: string, password: string) {
   await page.getByLabel("Email address").fill(email);
-  await page.getByLabel("Password").fill(password);
+  await page.getByLabel("Password", { exact: true }).fill(password);
   await page.getByRole("button", { name: "Sign in" }).click();
 }
 
@@ -213,6 +213,11 @@ test.describe("commerce", () => {
       page.getByRole("button", { name: "Add to cart" }),
     ).toBeEnabled();
     await page.getByRole("button", { name: "Add to cart" }).click();
+    const cartDrawer = page.getByRole("dialog", { name: "Your cart" });
+    await expect(cartDrawer).toBeVisible();
+    await expect(cartDrawer.getByText("1 item", { exact: true })).toBeVisible();
+    await cartDrawer.getByRole("button", { name: "Close" }).click();
+    await expect(cartDrawer).toBeHidden();
     await expect(
       page.getByRole("button", { name: /^Cart, 1 item$/ }),
     ).toBeVisible();
@@ -226,7 +231,7 @@ test.describe("commerce", () => {
 
     await page.getByLabel(/Pick up at the clinic/i).check();
     await expect(page.getByText("Ready for pickup at the clinic")).toBeVisible();
-    await expect(page.getByText("Total")).toBeVisible();
+    await expect(page.getByText("Total", { exact: true })).toBeVisible();
 
     let paymentReference = "";
     await page.route("https://mock-payments.local/**", async (route) => {
@@ -240,6 +245,29 @@ test.describe("commerce", () => {
       });
     });
 
+    type CheckoutPayload = {
+      data: {
+        id: string;
+        grandTotal: string;
+        currency: string;
+        payment?: { gatewayPaymentRef: string | null } | null;
+      };
+    };
+    let checkoutPayload: CheckoutPayload | undefined;
+    await page.route("**/api/checkout", async (route) => {
+      if (route.request().method() !== "POST") {
+        await route.continue();
+        return;
+      }
+      // Read the body before handing the response to the page: the app
+      // immediately navigates to the hosted gateway, which discards the
+      // response body from Playwright's cache.
+      const response = await route.fetch();
+      const body = await response.text();
+      checkoutPayload = JSON.parse(body) as CheckoutPayload;
+      await route.fulfill({ response, body });
+    });
+
     const [checkoutResponse] = await Promise.all([
       page.waitForResponse(
         (response) =>
@@ -249,15 +277,8 @@ test.describe("commerce", () => {
       page.getByRole("button", { name: "Place order" }).click(),
     ]);
     expect(checkoutResponse.status()).toBe(201);
-    const checkoutPayload = (await checkoutResponse.json()) as {
-      data: {
-        id: string;
-        grandTotal: string;
-        currency: string;
-        payment?: { gatewayPaymentRef: string | null } | null;
-      };
-    };
-    const order = checkoutPayload.data;
+    expect(checkoutPayload).toBeDefined();
+    const order = checkoutPayload!.data;
     await expect(page).toHaveURL(/\/checkout\/return\?reference=/);
     await expectEmergencyShell(page, "/checkout/return");
     const reference =
@@ -289,7 +310,10 @@ test.describe("commerce", () => {
       page.getByRole("heading", { name: "Payment received" }),
     ).toBeVisible({ timeout: 30_000 });
     await page.getByRole("link", { name: "View order details" }).click();
-    await expect(page).toHaveURL(new RegExp(`/orders/${order.id}$`));
+    // Cold dev compiles the order detail route on first client navigation.
+    await expect(page).toHaveURL(new RegExp(`/orders/${order.id}$`), {
+      timeout: 30_000,
+    });
     await expect(
       page.getByRole("heading", { name: "Payment received" }),
     ).toBeVisible();
@@ -310,19 +334,18 @@ test.describe("commerce", () => {
       page.getByRole("link", { name: /Call/i }).first(),
     ).toBeVisible();
     await expectEmergencyShell(page, "/cart");
-  });
 
-  test("unknown order id is not found", async ({ page, request }) => {
-    const email = `e2e-order-404-${Date.now()}-${Math.floor(Math.random() * 1_000_000)}@example.test`;
-    const password = "e2e-order-404-password";
-    await registerClient(request, email, password);
-    await page.goto("/login");
-    await signIn(page, email, password);
-    await expect(page).toHaveURL(/\/account$/);
-    const response = await page.goto(
+    // Unknown (or another owner's) order id renders the neutral not-found
+    // state. The account loading boundary streams the shell as 200 before the
+    // page resolves, so Next emits a noindex soft-404 instead of a 404 status.
+    const missingOrder = await page.goto(
       "/orders/ord_00000000-0000-4000-8000-999999999999",
     );
-    expect(response?.status()).toBe(404);
+    expect(missingOrder?.ok()).toBe(true);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      /noindex/,
+    );
     await expect(
       page.getByRole("heading", { name: "We couldn't find that page" }),
     ).toBeVisible();
